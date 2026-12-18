@@ -200,6 +200,7 @@
 		2E0957985928EC32511A5969 /* MCPServerEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0814A6707E67A3BD3772E119 /* MCPServerEditor.swift */; };
 		2E31A4EA73B19928A05519F8 /* SettingsFileBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16A7349B3D5EF92EFB35E58 /* SettingsFileBinding.swift */; };
 		2E9641057A7B1FE1446BD14D /* EscapeKeyBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920FAC043BC3887B6D2C314D /* EscapeKeyBehavior.swift */; };
+		856FB5F7E8EFF2C6E4409A4E /* NavigationBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB35B02BE58E6AAB6F5EADE /* NavigationBindings.swift */; };
 		2E9CDC24A175FE8AAE4F03D9 /* InstalledAIStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = D817AF0E23DDCC95147B5AFB /* InstalledAIStream.swift */; };
 		2EBB42C7EB17F37628765B17 /* CurrencyData.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C7F0C39D24F068A8F84864 /* CurrencyData.generated.swift */; };
 		2ECF8C4D26C4C968297722EF /* PipeFramingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C447E44D23DC4E2DC6026A /* PipeFramingTests.swift */; };
@@ -670,6 +671,8 @@
 		8DB8C82F0683007053A5E564 /* NoteTextViewEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 261AA09F2C6FE579667B9F97 /* NoteTextViewEditing.swift */; };
 		8DCF330D30E59FFEE8C8E8CF /* PaletteDropGuideController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A8B82DCB1B7D131BF0908A /* PaletteDropGuideController.swift */; };
 		8E30C461429C894907FAD94D /* PaletteEscapeAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D7E98E448F05816493DB37 /* PaletteEscapeAction.swift */; };
+		17F174022EC40344E0E095B7 /* PaletteChord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2002798698341E5931BFD9 /* PaletteChord.swift */; };
+		EC7809D1D59892863AE9A03D /* NavigationChord.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7FC3DD0F33621B474778B1C /* NavigationChord.swift */; };
 		8F001DE9D2EF3429B351EFF5 /* HIDKeyMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB5B3B85E8B34DB3CF9EA70 /* HIDKeyMapping.swift */; };
 		8F5A6E0EFDBC4E4C54D8AA62 /* NoteSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D594CB90475093D58A2AB1E /* NoteSearch.swift */; };
 		8F66949F8518CF6F1878AEEF /* QuicklinkDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61FFFE3901140714D3A7BB4C /* QuicklinkDestination.swift */; };
@@ -1048,6 +1051,7 @@
 		E29CF7293742DDCAE030682C /* SupportReminderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DE1ED405A53ECA5DED66AA1 /* SupportReminderStore.swift */; };
 		E2AF601BD4C24721B2D61B69 /* DictationAudioDucker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24386713685FB65FB46A5516 /* DictationAudioDucker.swift */; };
 		E38D26C25CD192FD3C0FFC79 /* PaletteEscapeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 035751BBD9900602A2102819 /* PaletteEscapeTests.swift */; };
+		8CBBD72DCF888C44F43D4A5B /* NavigationChordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4883FDD8CB36FC5FEE346B /* NavigationChordTests.swift */; };
 		E3E6FC26CB946AB7FAB83AAB /* SlotChordReveal.swift in Sources */ = {isa = PBXBuildFile; fileRef = D26891A34181CC2AE0E60AFA /* SlotChordReveal.swift */; };
 		E448C90CF3076440A4FA2CE4 /* RaycastQuicklinkImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EA21DCF61666DB736D5B82 /* RaycastQuicklinkImport.swift */; };
 		E457BC709D195B8F5D0C2A79 /* UninstallSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B6DAC3B9FF387367C3FAB4 /* UninstallSession.swift */; };
@@ -1267,6 +1271,7 @@
 		0333973AAC2B1F4653902175 /* FileIndexCrawler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileIndexCrawler.swift; sourceTree = "<group>"; };
 		0337B056DA2D31772534F1EF /* AIStreamDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIStreamDecoder.swift; sourceTree = "<group>"; };
 		035751BBD9900602A2102819 /* PaletteEscapeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteEscapeTests.swift; sourceTree = "<group>"; };
+		AB4883FDD8CB36FC5FEE346B /* NavigationChordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationChordTests.swift; sourceTree = "<group>"; };
 		03757CDEFC14359CAEF4CE93 /* FileSearchSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSearchSession.swift; sourceTree = "<group>"; };
 		03B2905335C6C050C49ED3E0 /* InjectionTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InjectionTarget.swift; sourceTree = "<group>"; };
 		03D29ADBBE565419B1E98281 /* SettingsSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSidebarView.swift; sourceTree = "<group>"; };
@@ -1652,6 +1657,8 @@
 		5392500F86E23C099D33561D /* Tinycast.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tinycast.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		539938F5D4D2AFEE587113D3 /* AIModelMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIModelMenu.swift; sourceTree = "<group>"; };
 		53D7E98E448F05816493DB37 /* PaletteEscapeAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteEscapeAction.swift; sourceTree = "<group>"; };
+		2B2002798698341E5931BFD9 /* PaletteChord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteChord.swift; sourceTree = "<group>"; };
+		E7FC3DD0F33621B474778B1C /* NavigationChord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationChord.swift; sourceTree = "<group>"; };
 		53DBA322BA1F117530075F51 /* QuickActionFailure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActionFailure.swift; sourceTree = "<group>"; };
 		53E2A503ABA6A28E229C6FD6 /* DictionarySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionarySession.swift; sourceTree = "<group>"; };
 		540A48B9B94062F8E0D6DC55 /* PlanUsageMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanUsageMonitor.swift; sourceTree = "<group>"; };
@@ -1934,6 +1941,7 @@
 		91D0784E49BC5899A585F285 /* Scrypt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scrypt.swift; sourceTree = "<group>"; };
 		91F586C6C98B412BA1EB1D83 /* PasteSequenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteSequenceTests.swift; sourceTree = "<group>"; };
 		920FAC043BC3887B6D2C314D /* EscapeKeyBehavior.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EscapeKeyBehavior.swift; sourceTree = "<group>"; };
+		9CB35B02BE58E6AAB6F5EADE /* NavigationBindings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBindings.swift; sourceTree = "<group>"; };
 		92AF20F1007F7F3DC1013C2A /* CalloutShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalloutShape.swift; sourceTree = "<group>"; };
 		92B4495E56754B05B5F3551D /* CalcPercent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalcPercent.swift; sourceTree = "<group>"; };
 		92C3FC7FD77C74762B72637B /* ExtensionStorePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionStorePanel.swift; sourceTree = "<group>"; };
@@ -3794,6 +3802,7 @@
 				0233E5CE20F150E8AAEA8577 /* ActionMenuSearchTests.swift */,
 				197009797C9B8F22CD336A1D /* CommandEscapeTapTests.swift */,
 				035751BBD9900602A2102819 /* PaletteEscapeTests.swift */,
+				AB4883FDD8CB36FC5FEE346B /* NavigationChordTests.swift */,
 				C3F80F4A58E69FAD9720670F /* PaletteFilterTests.swift */,
 				6043D928F222A7BDD0248F01 /* PaletteMenuClickTests.swift */,
 				3746A52A038DA7A8488C8589 /* PaletteNavigationTests.swift */,
@@ -4587,6 +4596,8 @@
 				418527DD2F2370A1B82A13B7 /* PaletteDropGuideView.swift */,
 				524404EF88622426B0AA4E33 /* PaletteEnvironment.swift */,
 				53D7E98E448F05816493DB37 /* PaletteEscapeAction.swift */,
+				2B2002798698341E5931BFD9 /* PaletteChord.swift */,
+				E7FC3DD0F33621B474778B1C /* NavigationChord.swift */,
 				621B09CB5CF15517D9FDAB5B /* PaletteFilterAction.swift */,
 				1534DB79CC23709ABC5E9D9B /* PaletteMode.swift */,
 				BA9F3FA9925873D25EAF7D03 /* PalettePanel.swift */,
@@ -4955,6 +4966,7 @@
 				7F64F4362989516482853CDB /* AppSettings.swift */,
 				384485BD1794D25503534525 /* AppSettingsKey.swift */,
 				920FAC043BC3887B6D2C314D /* EscapeKeyBehavior.swift */,
+				9CB35B02BE58E6AAB6F5EADE /* NavigationBindings.swift */,
 				7648CC8A590CB4CE2D3E05CC /* FeatureSetup.swift */,
 				C3AB862A727244E4D94A800E /* FeatureSetupReview.swift */,
 				23D793C89CEF7F2189410B31 /* IconStyle.swift */,
@@ -5782,6 +5794,7 @@
 				0FD2528627DE63DC9C6B8793 /* EntryNaming.swift in Sources */,
 				AD13B22F8F47AC9960A48BC6 /* EntryShortcutSyncSource.swift in Sources */,
 				2E9641057A7B1FE1446BD14D /* EscapeKeyBehavior.swift in Sources */,
+				856FB5F7E8EFF2C6E4409A4E /* NavigationBindings.swift in Sources */,
 				7D027F24478DAB019076CA10 /* EventDraft.swift in Sources */,
 				84511D8815734953965B1903 /* EventEditorScreen.swift in Sources */,
 				1DCD31110681F23A2B17EA14 /* EventEditorSession.swift in Sources */,
@@ -6119,6 +6132,8 @@
 				A47E49315D60D94CF75E22C9 /* PaletteDropGuideView.swift in Sources */,
 				695898F8FF98200F180FC2CA /* PaletteEnvironment.swift in Sources */,
 				8E30C461429C894907FAD94D /* PaletteEscapeAction.swift in Sources */,
+				17F174022EC40344E0E095B7 /* PaletteChord.swift in Sources */,
+				EC7809D1D59892863AE9A03D /* NavigationChord.swift in Sources */,
 				5679661058689EC8FF1C5C11 /* PaletteFilterAction.swift in Sources */,
 				25E7E031DCF72BFF19725344 /* PaletteMode.swift in Sources */,
 				8090FBE343746D9D43EE2B24 /* PalettePanel.swift in Sources */,
@@ -6570,6 +6585,7 @@
 				14C9EC03DF69BF2D041A85EE /* OpenCodeCatalogTests.swift in Sources */,
 				E7ED6C86867585835239E678 /* OpenCodeMCPTests.swift in Sources */,
 				E38D26C25CD192FD3C0FFC79 /* PaletteEscapeTests.swift in Sources */,
+				8CBBD72DCF888C44F43D4A5B /* NavigationChordTests.swift in Sources */,
 				0F69F11D66A373D172EE5A54 /* PaletteFilterTests.swift in Sources */,
 				C7E91DE7245BF6C22E0B5AF5 /* PaletteMenuClickTests.swift in Sources */,
 				844E6B2C3D3FCDE169ECAF39 /* PaletteNavigationTests.swift in Sources */,

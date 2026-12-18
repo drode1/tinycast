@@ -19,6 +19,8 @@ final class PalettePanel: NSPanel, AnimatedPanel {
     /// Inline argument fields use arrows at their text boundaries to continue their focus ring.
     var onHeaderFieldBoundaryArrow: ((HeaderFieldBoundary) -> Bool)?
     var onDismissMenu: (() -> Void)?
+    /// Read per key press, so a change in Settings applies to the very next chord.
+    var navigationBindings: (() -> NavigationBindings)?
     private var dismissingMouseButton: Int?
     /// Arms hover from `sendEvent`, the one place both event streams pass through.
     weak var paletteState: PaletteState? {
@@ -92,20 +94,25 @@ final class PalettePanel: NSPanel, AnimatedPanel {
         kVK_Return, kVK_ANSI_KeypadEnter, kVK_Escape, kVK_Tab
     ]
 
-    /// ⌃N/⌃P/⌃F/⌃B respelled as their arrow, so the arrow handlers serve both spellings.
-    private static func emacsArrow(for event: NSEvent) -> NSEvent? {
+    /// ⌃N/⌃P/⌃F/⌃B, and ⌃J/⌃K/⌃L/⌃H with Vim bindings, respelled as their arrow, so the arrow
+    /// handlers serve every spelling. docs/features/palette.md#emacs-and-vim-navigation-chords
+    private static func navigationArrow(
+        for event: NSEvent, bindings: NavigationBindings, editsText: Bool
+    ) -> NSEvent? {
         guard event.modifierFlags.intersection([.command, .option, .control, .shift]) == .control
         else { return nil }
         let arrow: (key: KeyEquivalent, code: Int)
         // Through the ASCII-capable layout: an IME must not move ⌃N off its physical key.
-        switch ASCIIKeyboardLayout.character(for: event)?.lowercased()
-            ?? event.charactersIgnoringModifiers?.lowercased()
+        switch NavigationChord.resolve(
+            character: ASCIIKeyboardLayout.character(for: event)?.lowercased()
+                ?? event.charactersIgnoringModifiers?.lowercased(),
+            bindings: bindings, editsText: editsText)
         {
-        case "n": arrow = (.downArrow, kVK_DownArrow)
-        case "p": arrow = (.upArrow, kVK_UpArrow)
-        case "f": arrow = (.rightArrow, kVK_RightArrow)
-        case "b": arrow = (.leftArrow, kVK_LeftArrow)
-        default: return nil
+        case .down: arrow = (.downArrow, kVK_DownArrow)
+        case .up: arrow = (.upArrow, kVK_UpArrow)
+        case .right: arrow = (.rightArrow, kVK_RightArrow)
+        case .left: arrow = (.leftArrow, kVK_LeftArrow)
+        case nil: return nil
         }
         let characters = String(arrow.key.character)
         return NSEvent.keyEvent(
@@ -195,7 +202,11 @@ final class PalettePanel: NSPanel, AnimatedPanel {
         }
         defer { applyCursorPolicy(for: event) }
         // Before every other rule, so the arrows' own policies apply to the chords too.
-        if event.type == .keyDown, let arrow = Self.emacsArrow(for: event) {
+        if event.type == .keyDown,
+            let arrow = Self.navigationArrow(
+                for: event, bindings: navigationBindings?() ?? .emacs,
+                editsText: paletteState?.mode.isNativeEditor == true)
+        {
             sendEvent(arrow)
             return
         }

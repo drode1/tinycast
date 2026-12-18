@@ -638,9 +638,22 @@ handled in `PalettePanel.sendEvent` before `super` hands the event to the respon
 Adding a chord that "does nothing" is almost always one of these; check `sendEvent`, and then
 whether macOS has claimed the chord, before assuming the handler is wrong.
 
-## Emacs navigation chords
+## The palette's own ⌘ chords are exact
 
-⌃N/⌃P and ⌃F/⌃B navigate exactly as ↓/↑ and →/← do. The collapsed bar uses the horizontal pair
+⌘K (Actions) and ⌘P (the filter or the extension's dropdown) fire only for ⌘ with no ⌥, ⌃ or ⇧,
+checked by `PaletteChord.isPlainCommand`, in `onKeyPress` and in the menu panel alike. A richer
+chord belongs to the screen: Bitwarden's Search Vault binds ⌘⌥P to Paste Password, and a test for
+`.command` alone used to open the folder dropdown instead.
+
+## Emacs and Vim navigation chords
+
+⌃N/⌃P and ⌃F/⌃B navigate exactly as ↓/↑ and →/← do. With **Settings → General → Navigation
+Bindings** set to Vim, ⌃J/⌃K and ⌃L/⌃H do the same, and the Emacs chords keep working. The Vim
+letters stay with the text system in the native editors (snippet, quicklink, event and custom
+command), where ⌃H deletes backward and ⌃K deletes to the end of the line. `NavigationChord`
+resolves the letter; it is the one table both the panel and an open menu read.
+
+The collapsed bar uses the horizontal pair
 to select Search or a shortcut; on the emoji grid all four step the selection. Other screens leave
 the horizontal pair to the caret.
 

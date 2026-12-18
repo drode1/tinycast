@@ -38,7 +38,41 @@ For anything private, feel free to email [hello@tinycast.dev](mailto:hello@tinyc
 
 ## Install
 
-On an Apple silicon Mac with macOS 26 or newer:
+> [!NOTE]
+> This is **drode1/tinycast**, a fork of [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast).
+> It adds two things on top of upstream:
+>
+> - **Vim navigation bindings.** Settings → General → Navigation Bindings → **Vim** makes
+>   ⌃J/⌃K move down/up and ⌃H/⌃L left/right in every list, grid and menu. The Emacs chords
+>   (⌃N/⌃P/⌃F/⌃B) keep working. In extension editors and text forms ⌃H/⌃J/⌃K/⌃L stay with the
+>   text field.
+> - **Exact ⌘K and ⌘P.** The palette's own ⌘K (Actions) and ⌘P (filter) no longer swallow
+>   ⌘⌥K, ⌘⌥P, ⌘⇧P and the like, so an extension's own shortcut such as Bitwarden's
+>   ⌘⌥P (Paste Password) reaches the extension.
+
+### Install the fork with Homebrew
+
+On an Apple silicon Mac with macOS 26 or newer. Remove the official cask first, because both
+install `Tinycast.app`:
+
+```sh
+brew uninstall --cask tinycast tinycast@beta 2>/dev/null
+brew tap drode1/tinycast https://github.com/drode1/tinycast
+brew install --cask drode1/tinycast/tinycast-vim
+```
+
+Update with `brew upgrade --cask tinycast-vim`. Settings, extensions and history carry over from
+the official build, because the bundle id stays the same.
+
+The fork is built by the **Fork release** workflow (`.github/workflows/fork-release.yml`) and
+signed ad hoc, not with a Developer ID, so:
+
+- the cask clears the quarantine flag after install, and macOS may ask for Accessibility again
+  after an update;
+- iCloud sync is not available;
+- the in-app updater does not update the fork; Homebrew does.
+
+### Official build
 
 ```sh
 brew install --cask tinycast

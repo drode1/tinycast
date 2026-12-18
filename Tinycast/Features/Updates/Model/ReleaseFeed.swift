@@ -11,7 +11,9 @@ struct AvailableRelease: Codable, Hashable, Sendable {
 
 /// Nothing throws: an unusable body means nothing to install, and the pump retries.
 enum ReleaseFeed {
-    static let repository = "abue-ammar/tinycast"
+    /// The fork's own releases: upstream's would replace this build with one without its changes.
+    /// The fork publishes no update zip, so Homebrew (`brew upgrade`) is what updates it.
+    static let repository = "drode1/tinycast"
 
     /// The newest release this channel accepts, ignoring drafts and anything without a usable zip.
     static func newest(from data: Data, channel: ReleaseChannel) -> AvailableRelease? {

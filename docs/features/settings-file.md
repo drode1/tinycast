@@ -134,6 +134,7 @@ because the app rewrites the file.
     "automaticallyCheckForUpdates": true,
     "popToRootSeconds": 0,
     "escapeKeyBehavior": "navigateBackOrClose",
+    "navigationBindings": "emacs",
     "autoSwitchInputSource": null,
     "supportReminders": true
   },

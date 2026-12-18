@@ -8,6 +8,7 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case automaticallyCheckForUpdates = "general.automaticallyCheckForUpdates"
     case popToRootTimeout = "general.popToRootSeconds"
     case escapeKeyBehavior = "general.escapeKeyBehavior"
+    case navigationBindings = "general.navigationBindings"
     case autoSwitchInputSource = "general.autoSwitchInputSource"
     case supportReminders = "general.supportReminders"
     case language = "general.language"

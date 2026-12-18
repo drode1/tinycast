@@ -1,0 +1,110 @@
+name: Fork release
+
+run-name: "Tinycast fork ${{ inputs.version }} #${{ github.run_number }}"
+
+# The fork's own release: an ad-hoc signed DMG and the Homebrew cask in Casks/ that installs it.
+# Upstream's release.yml needs its Developer ID, notary and CloudKit secrets, which a fork lacks.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Upstream base version the fork tracks, e.g. 0.22.0"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: fork-release
+
+jobs:
+  release:
+    if: github.repository != 'abue-ammar/tinycast'
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 27
+        run: ./Scripts/select-xcode.sh
+
+      - name: Compute release metadata
+        id: meta
+        env:
+          BASE_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$BASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a base version such as 0.22.0"
+            exit 1
+          fi
+          FULL="${BASE_VERSION}-vim.${GITHUB_RUN_NUMBER}"
+          {
+            echo "base_version=${BASE_VERSION}"
+            echo "full_version=${FULL}"
+            echo "dmg_file=Tinycast-${FULL}.dmg"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run the fork's tests
+        run: |
+          xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
+            -destination "platform=macOS,arch=arm64" \
+            -derivedDataPath "$RUNNER_TEMP/TestData" \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            -only-testing:TinycastTests/NavigationChordTests \
+            -only-testing:TinycastTests/PaletteShortcutTests \
+            -only-testing:TinycastTests/PaletteEscapeTests \
+            -only-testing:TinycastTests/SettingsFileTests \
+            -only-testing:TinycastTests/SettingsBackupTests \
+            test
+
+      - name: Build app
+        env:
+          VERSION: ${{ steps.meta.outputs.base_version }}
+        run: |
+          xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Release \
+            -destination "platform=macOS,arch=arm64" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            OTHER_CODE_SIGN_FLAGS="--timestamp=none" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            build
+
+      - name: Package DMG
+        env:
+          DMG_FILE: ${{ steps.meta.outputs.dmg_file }}
+        run: |
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release/Tinycast.app"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p dist
+          ./Scripts/make-dmg.sh "$APP" "dist/${DMG_FILE}"
+          shasum -a 256 "dist/${DMG_FILE}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.meta.outputs.full_version }}
+          DMG_FILE: ${{ steps.meta.outputs.dmg_file }}
+        run: |
+          gh release create "$TAG" "dist/${DMG_FILE}" --target "$GITHUB_SHA" \
+            --title "Tinycast ${TAG#v} (drode1 fork)" \
+            --notes "Fork of abue-ammar/tinycast with Vim navigation bindings and exact ⌘K/⌘P chords.
+
+          Install: \`brew tap drode1/tinycast https://github.com/drode1/tinycast && brew install --cask drode1/tinycast/tinycast-vim\`
+
+          Ad-hoc signed, not notarized. The cask clears the quarantine flag after install."
+
+      - name: Point the cask at this release
+        env:
+          VERSION: ${{ steps.meta.outputs.full_version }}
+          DMG_FILE: ${{ steps.meta.outputs.dmg_file }}
+        run: |
+          SHA="$(shasum -a 256 "dist/${DMG_FILE}" | awk '{print $1}')"
+          sed -i '' -E \
+            -e "s/^  version \".*\"$/  version \"${VERSION}\"/" \
+            -e "s/^  sha256 .*$/  sha256 \"${SHA}\"/" \
+            Casks/tinycast-vim.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/tinycast-vim.rb
+          git commit -m "Cask: tinycast-vim ${VERSION}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

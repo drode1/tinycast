@@ -18,6 +18,7 @@ enum SettingsBackupCoverage {
         "emojiGridColumns": .emojiGridColumns,
         "popToRootSeconds": .popToRootTimeout,
         "escapeKeyBehavior": .escapeKeyBehavior,
+        "navigationBindings": .navigationBindings,
         "appearance": .appearance,
         "language": .language,
         "calcNumberStyle": .calcNumberStyle,

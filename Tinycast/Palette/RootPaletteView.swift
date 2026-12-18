@@ -718,8 +718,9 @@ struct RootPaletteView: View {
                 ExtensionShortcutKeys(
                     screen: { menuOpen ? nil : screen as? ExtensionCommandScreen }, selection: sel)
             )
+            // ⌘K exactly: an extension's ⌘⌥K or ⌘⇧K is its own action, not the Actions menu.
             .onKeyPress(phases: .down) { press in
-                guard press.modifiers.contains(.command),
+                guard PaletteChord.isPlainCommand(press.modifiers),
                     ASCIIKeyboardLayout.matches(press.key, character: "k")
                 else { return .ignored }
                 // A control's open list owns the screen, so a second panel may never open over it.
@@ -755,8 +756,9 @@ struct RootPaletteView: View {
                 return .handled
             }
             // Never gated on the rows: an over-narrow filter empties them, and this is the way out.
+            // ⌘P exactly: Bitwarden's ⌘⌥P (Paste Password) must reach the extension, not the filter.
             .onKeyPress(phases: .down) { press in
-                guard press.modifiers.contains(.command),
+                guard PaletteChord.isPlainCommand(press.modifiers),
                     ASCIIKeyboardLayout.matches(press.key, character: "p")
                 else { return .ignored }
                 return performFilterAction() ? .handled : .ignored
@@ -1372,20 +1374,23 @@ struct RootPaletteView: View {
             ASCIIKeyboardLayout.character(for: event)?.lowercased()
             ?? event.charactersIgnoringModifiers?.lowercased()
         if modifiers.contains(.control) {
-            if character == "n" {
+            switch NavigationChord.resolve(character: character, bindings: settings.navigationBindings) {
+            case .down:
                 moveMenu(1)
                 return true
-            }
-            if character == "p" {
+            case .up:
                 moveMenu(-1)
                 return true
+            case .left, .right, nil:
+                break
             }
         }
-        if modifiers.contains(.command), character == "k" {
+        let plainCommand = navigationModifiers == .command
+        if plainCommand, character == "k" {
             toggleActions()
             return true
         }
-        if modifiers.contains(.command), character == "p", performFilterAction() { return true }
+        if plainCommand, character == "p", performFilterAction() { return true }
         if let shortcut = PaletteShortcut.resolve(
             command: modifiers.contains(.command), shift: modifiers.contains(.shift),
             option: modifiers.contains(.option), control: modifiers.contains(.control),

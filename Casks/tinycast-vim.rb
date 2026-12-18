@@ -1,0 +1,38 @@
+# Updated by .github/workflows/fork-release.yml on every fork release.
+cask "tinycast-vim" do
+  version "0.22.0-vim.0"
+  sha256 :no_check
+
+  url "https://github.com/drode1/tinycast/releases/download/v#{version}/Tinycast-#{version}.dmg"
+  name "Tinycast (drode1 fork)"
+  desc "Tinycast launcher fork with Vim navigation bindings and exact ⌘K/⌘P chords"
+  homepage "https://github.com/drode1/tinycast"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+    regex(/^v?(\d+(?:\.\d+)+-vim\.\d+)$/i)
+  end
+
+  depends_on arch: :arm64
+  depends_on macos: ">= :tahoe"
+
+  conflicts_with cask: ["tinycast", "tinycast@beta"]
+
+  app "Tinycast.app"
+
+  # The fork is ad-hoc signed and not notarized, so Gatekeeper would refuse the quarantined copy.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Tinycast.app"]
+  end
+
+  uninstall quit: "com.abueammar.tinycast"
+
+  zap trash: [
+    "~/.config/tinycast",
+    "~/Library/Application Support/com.abueammar.tinycast",
+    "~/Library/Caches/com.abueammar.tinycast",
+    "~/Library/Preferences/com.abueammar.tinycast.plist",
+  ]
+end

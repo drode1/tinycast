@@ -36,6 +36,7 @@ struct SettingsBackup: Codable {
         var automaticallyCheckForUpdates: Bool?
         var popToRootSeconds: Int?
         var escapeKeyBehavior: String?
+        var navigationBindings: String?
         var appearance: String?
         var language: String?
         var calcNumberStyle: String?

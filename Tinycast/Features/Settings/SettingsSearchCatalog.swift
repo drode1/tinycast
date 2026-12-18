@@ -136,6 +136,9 @@ enum SettingsSearchCatalog {
             .generalGeneral, "Escape Key Behavior",
             keywords: ["escape", "esc", "back", "close", "navigate"]),
         .init(
+            .generalGeneral, "Navigation Bindings",
+            keywords: ["vim", "emacs", "hjkl", "ctrl", "control", "keys", "arrows", "move"]),
+        .init(
             .generalGeneral, "Auto-switch input source",
             keywords: ["keyboard", "layout", "language", "abc"]),
         .init(

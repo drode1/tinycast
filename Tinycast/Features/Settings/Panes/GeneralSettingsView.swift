@@ -53,6 +53,14 @@ struct GeneralSettingsView: View {
                     SettingsRowTitle(.generalGeneral, "Escape Key Behavior")
                     Text("When the search field is empty.")
                 }
+                Picker(selection: $settings.navigationBindings) {
+                    ForEach(NavigationBindings.allCases) { bindings in
+                        Text(bindings.title).tag(bindings)
+                    }
+                } label: {
+                    SettingsRowTitle(.generalGeneral, "Navigation Bindings")
+                    Text("Extra ⌃ keys that move through lists, like the arrow keys.")
+                }
                 // Empty only when TIS fails; one layout still lists, so the row stays put.
                 if !inputSources.isEmpty {
                     Picker(selection: $settings.autoSwitchInputSourceID) {
