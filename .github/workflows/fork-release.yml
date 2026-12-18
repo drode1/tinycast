@@ -20,9 +20,10 @@ concurrency: fork-release
 jobs:
   release:
     if: github.repository != 'abue-ammar/tinycast'
-    runs-on: macos-26
+    # The same GitHub-hosted image upstream builds on: macOS 27 with Xcode 27.
+    runs-on: xcode-27
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Select Xcode 27
         run: ./Scripts/select-xcode.sh
