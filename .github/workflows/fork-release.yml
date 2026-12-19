@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Upstream base version the fork tracks, e.g. 0.22.0"
+        description: "Release version, e.g. 0.22.0. Each release needs a new one."
         type: string
         required: true
       runner:
@@ -45,7 +45,7 @@ jobs:
             echo "::error::Expected a base version such as 0.22.0"
             exit 1
           fi
-          FULL="${BASE_VERSION}-vim.${GITHUB_RUN_NUMBER}"
+          FULL="${BASE_VERSION}"
           {
             echo "base_version=${BASE_VERSION}"
             echo "full_version=${FULL}"
@@ -98,7 +98,7 @@ jobs:
             --title "Tinycast ${TAG#v} (drode1 fork)" \
             --notes "Fork of abue-ammar/tinycast with Vim navigation bindings and exact ⌘K/⌘P chords.
 
-          Install: \`brew tap drode1/tinycast https://github.com/drode1/tinycast && brew install --cask drode1/tinycast/tinycast-vim\`
+          Install: \`brew tap drode1/tinycast https://github.com/drode1/tinycast && brew install --cask drode1/tinycast/tinycast\`
 
           Ad-hoc signed, not notarized. The cask clears the quarantine flag after install."
 
@@ -111,9 +111,9 @@ jobs:
           sed -i '' -E \
             -e "s/^  version \".*\"$/  version \"${VERSION}\"/" \
             -e "s/^  sha256 .*$/  sha256 \"${SHA}\"/" \
-            Casks/tinycast-vim.rb
+            Casks/tinycast.rb
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/tinycast-vim.rb
-          git commit -m "Cask: tinycast-vim ${VERSION}"
+          git add Casks/tinycast.rb
+          git commit -m "Cask: tinycast ${VERSION}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

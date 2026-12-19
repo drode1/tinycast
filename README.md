@@ -78,10 +78,11 @@ install `Tinycast.app`:
 ```sh
 brew uninstall --cask tinycast tinycast@beta 2>/dev/null
 brew tap drode1/tinycast https://github.com/drode1/tinycast
-brew install --cask drode1/tinycast/tinycast-vim
+brew install --cask drode1/tinycast/tinycast
 ```
 
-Update with `brew upgrade --cask tinycast-vim`. Settings, extensions and history carry over from
+The official cask is also called `tinycast`, so always use the full name `drode1/tinycast/tinycast`
+when installing. Update with `brew upgrade --cask drode1/tinycast/tinycast`. Settings, extensions and history carry over from
 the official build, because the bundle id stays the same.
 
 The fork is built by the **Fork release** workflow (`.github/workflows/fork-release.yml`) and

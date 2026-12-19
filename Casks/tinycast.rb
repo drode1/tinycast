@@ -1,6 +1,6 @@
 # Updated by .github/workflows/fork-release.yml on every fork release.
-cask "tinycast-vim" do
-  version "0.22.0-vim.3"
+cask "tinycast" do
+  version "0.22.0"
   sha256 "776675b9957ba8276f62bff0945c8f0de273a05364ce814bbae7ff646cb57fbf"
 
   url "https://github.com/drode1/tinycast/releases/download/v#{version}/Tinycast-#{version}.dmg"
@@ -11,13 +11,15 @@ cask "tinycast-vim" do
   livecheck do
     url :url
     strategy :github_latest
-    regex(/^v?(\d+(?:\.\d+)+-vim\.\d+)$/i)
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   depends_on arch: :arm64
   depends_on macos: ">= :tahoe"
 
-  conflicts_with cask: ["tinycast", "tinycast@beta"]
+  # The official homebrew/cask tinycast has the same token; install this one by its full name,
+  # drode1/tinycast/tinycast. Both install Tinycast.app, so only one can be installed.
+  conflicts_with cask: "tinycast@beta"
 
   app "Tinycast.app"
 
