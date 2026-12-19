@@ -928,10 +928,7 @@ struct RootPaletteView: View {
                     accessory, isOpen: openMenu == .extensionAccessory,
                     action: toggleExtensionSearchAccessory)
             }
-            if isCollapsed {
-                RaycastBackupNotice.Pill(readNotice: core.showRaycastBackupNotice)
-                UpdatePill()
-            }
+            if isCollapsed { UpdatePill() }
             // The slack above and below, so the pill stays concentric with the capsule.
             headerGutter(width: isCollapsed ? metrics.size.headerPadding : metrics.spacing.md * 2)
         }
@@ -1081,7 +1078,6 @@ struct RootPaletteView: View {
         HStack(spacing: 0) {
             HStack(spacing: 0) {
                 appMenuButton
-                RaycastBackupNotice.Pill(readNotice: core.showRaycastBackupNotice)
                 UpdatePill()
             }
             .modifier(ExtensionToastSlot(extensions: extensions, showing: vm.mode == .extensionCommand))
