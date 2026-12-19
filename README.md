@@ -40,7 +40,7 @@ For anything private, feel free to email [hello@tinycast.dev](mailto:hello@tinyc
 
 > [!NOTE]
 > This is **drode1/tinycast**, a fork of [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast).
-> It adds two things on top of upstream:
+> It adds three things on top of upstream:
 >
 > - **Vim navigation bindings.** Settings → General → Navigation Bindings → **Vim** makes
 >   ⌃J/⌃K move down/up and ⌃H/⌃L left/right in every list, grid and menu. The Emacs chords
@@ -49,6 +49,26 @@ For anything private, feel free to email [hello@tinycast.dev](mailto:hello@tinyc
 > - **Exact ⌘K and ⌘P.** The palette's own ⌘K (Actions) and ⌘P (filter) no longer swallow
 >   ⌘⌥K, ⌘⌥P, ⌘⇧P and the like, so an extension's own shortcut such as Bitwarden's
 >   ⌘⌥P (Paste Password) reaches the extension.
+> - **Raycast extensions stay.** Upstream removed them after 0.22.0 in favour of its own native
+>   extensions. This fork keeps the JavaScriptCore runtime, so extensions from the Raycast Store
+>   and from GitHub keep installing and running, and the launcher no longer shows the
+>   "Raycast extensions will be removed" notice.
+
+### Raycast extensions in this fork
+
+Upstream replaced the Raycast runtime with a native extension host
+([#2143](https://github.com/abue-ammar/tinycast/pull/2143)), removed the old extension data
+([#2144](https://github.com/abue-ammar/tinycast/pull/2144)) and restructured the project around it.
+This fork stays on the 0.22 base on purpose:
+
+- it does **not** merge upstream's main after 0.22.0; useful upstream fixes are cherry-picked by hand;
+- Raycast extensions are installed from Settings → Extensions as before, straight from the Raycast
+  Store and the `raycast/extensions` GitHub repository; nothing depends on upstream's servers;
+- simple scripts also work as Custom Commands, which import Raycast Script Commands.
+
+Do not install or open an official Tinycast newer than 0.22.0 on the same Mac. It shares the bundle
+id, and on first launch it asks what to do with the Raycast extensions: **Remove** deletes them and
+their data, **Keep** replaces this fork with the official 0.22.0 build.
 
 ### Install the fork with Homebrew
 

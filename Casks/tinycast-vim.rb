@@ -5,7 +5,7 @@ cask "tinycast-vim" do
 
   url "https://github.com/drode1/tinycast/releases/download/v#{version}/Tinycast-#{version}.dmg"
   name "Tinycast (drode1 fork)"
-  desc "Tinycast launcher fork with Vim navigation bindings and exact ⌘K/⌘P chords"
+  desc "Tinycast launcher fork that keeps Raycast extensions, with Vim bindings and exact ⌘K/⌘P"
   homepage "https://github.com/drode1/tinycast"
 
   livecheck do
