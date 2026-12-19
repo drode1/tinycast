@@ -1,5 +1,7 @@
 # Release
 
+> **Fork note:** drode1/tinycast releases with `.github/workflows/fork-release.yml` (see the README). Upstream's `release.yml` and `macos-fallback.yml` described below were removed from the fork.
+
 How a build reaches a user. The local development loop is in [development.md](development.md);
 the signing identity itself is in [signing.md](signing.md).
 
