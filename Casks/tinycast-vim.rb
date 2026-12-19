@@ -1,7 +1,7 @@
 # Updated by .github/workflows/fork-release.yml on every fork release.
 cask "tinycast-vim" do
-  version "0.22.0-vim.0"
-  sha256 :no_check
+  version "0.22.0-vim.3"
+  sha256 "776675b9957ba8276f62bff0945c8f0de273a05364ce814bbae7ff646cb57fbf"
 
   url "https://github.com/drode1/tinycast/releases/download/v#{version}/Tinycast-#{version}.dmg"
   name "Tinycast (drode1 fork)"
