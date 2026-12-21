@@ -227,7 +227,8 @@ struct RootPaletteView: View {
                     title: String(localized: "Changelog"),
                     systemImage: "clock.arrow.trianglehead.2.counterclockwise.rotate.90"
                 ) {
-                    if let url = URL(string: "https://tinycast.dev/changelog/") {
+                    // The fork's own releases list what changed in each build.
+                    if let url = URL(string: "https://github.com/drode1/tinycast/releases") {
                         openURL(url)
                     }
                 },
@@ -236,9 +237,6 @@ struct RootPaletteView: View {
                     startsSection: true
                 ) {
                     core.settingsCoordinator.showAbout()
-                },
-                PopoverMenuItem(title: String(localized: "Support Tinycast"), systemImage: "heart") {
-                    core.supportCoordinator.showSupport()
                 },
                 PopoverMenuItem(
                     title: String(localized: "Settings"), systemImage: "gearshape", shortcut: "⌘,"

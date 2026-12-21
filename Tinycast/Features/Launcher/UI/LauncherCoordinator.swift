@@ -274,8 +274,8 @@ final class LauncherCoordinator {
             dismissPalette()
             settingsCoordinator.showAbout()
         case .support:
+            // The fork shows no support window; a stale shortcut or link only closes the palette.
             dismissPalette()
-            core.supportCoordinator.showSupport()
         case .quit:
             NSApp.terminate(nil)
         }

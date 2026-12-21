@@ -54,7 +54,8 @@ upstream 0.22.0 release; see the [upstream docs](https://tinycast.dev/docs/) for
   [#2117](https://github.com/abue-ammar/tinycast/pull/2117) refused ⌘V while a password field had
   focus.
 - **About shows the fork:** its repository, its maintainer and the original project, without the
-  upstream website, Discord, X and Support links.
+  upstream website, Discord, X and Support links. No Support menu items or reminder window either,
+  and Changelog opens this fork's releases.
 
 ## Install
 
