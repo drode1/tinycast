@@ -160,24 +160,28 @@ enum Paster {
         return true
     }
 
+    /// Secure Event Input is no reason to refuse: a focused password field turns it on, and a
+    /// password manager's Paste Password must still land there. It only hides typed keys from taps.
     private static func canSendCommand(to app: NSRunningApplication, prompt: Bool) -> Bool {
-        !IsSecureEventInputEnabled() && Permissions.canControl(app, prompt: prompt)
+        Permissions.canControl(app, prompt: prompt)
     }
 
+    /// ⌘V is posted even under Secure Event Input, so a paste reaches a password field.
     @MainActor
     static func postCommandV(toPid pid: pid_t) -> Bool {
-        postCommand(key: CGKeyCode(kVK_ANSI_V), toPid: pid)
+        postCommand(key: CGKeyCode(kVK_ANSI_V), toPid: pid, underSecureInput: true)
     }
 
     /// Synthesize ⌘C, for reading a selection an app will not surface over Accessibility.
+    /// Never under Secure Event Input: that would copy out of a password field.
     @MainActor
     static func postCommandC(toPid pid: pid_t) -> Bool {
-        postCommand(key: CGKeyCode(kVK_ANSI_C), toPid: pid)
+        postCommand(key: CGKeyCode(kVK_ANSI_C), toPid: pid, underSecureInput: false)
     }
 
     @MainActor
-    private static func postCommand(key: CGKeyCode, toPid pid: pid_t) -> Bool {
-        guard !IsSecureEventInputEnabled() else { return false }
+    private static func postCommand(key: CGKeyCode, toPid pid: pid_t, underSecureInput: Bool) -> Bool {
+        guard underSecureInput || !IsSecureEventInputEnabled() else { return false }
         let source = CGEventSource(stateID: .combinedSessionState)
 
         guard let down = CGEvent(keyboardEventSource: source, virtualKey: key, keyDown: true),

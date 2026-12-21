@@ -61,6 +61,8 @@ jobs:
             -only-testing:TinycastTests/NavigationChordTests \
             -only-testing:TinycastTests/PaletteShortcutTests \
             -only-testing:TinycastTests/PaletteEscapeTests \
+            -only-testing:TinycastTests/PaletteMenuClickTests \
+            -only-testing:TinycastTests/PasteboardTests \
             -only-testing:TinycastTests/SettingsFileTests \
             -only-testing:TinycastTests/SettingsBackupTests \
             test
