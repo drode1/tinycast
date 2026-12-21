@@ -50,6 +50,11 @@ upstream 0.22.0 release; see the [upstream docs](https://tinycast.dev/docs/) for
   ⌘⌥P (Paste Password) pastes the password instead of opening the folder picker
   ([upstream discussion #1970](https://github.com/abue-ammar/tinycast/discussions/1970)).
 - **No "Raycast extensions will be removed" notice** in the launcher, since the extensions stay.
+- **Password paste works again.** Paste from a password manager lands in password fields: upstream
+  [#2117](https://github.com/abue-ammar/tinycast/pull/2117) refused ⌘V while a password field had
+  focus.
+- **About shows the fork:** its repository, its maintainer and the original project, without the
+  upstream website, Discord, X and Support links.
 
 ## Install
 
@@ -72,7 +77,8 @@ Things to know:
 - The build is signed ad hoc, not with a Developer ID and not notarized. The cask clears the
   quarantine flag, and macOS may ask for Accessibility again after an update.
 - iCloud sync is not available.
-- The in-app updater does not update the fork; Homebrew does.
+- Check for Updates looks at this fork's releases. Its **Update** button copies
+  `brew upgrade --cask drode1/tinycast/tinycast` for you to run in Terminal.
 - Do not install or open an official Tinycast newer than 0.22.0 on the same Mac. It shares the
   bundle id and on first launch offers to remove the Raycast extensions or replace this fork.
 

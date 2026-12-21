@@ -17533,6 +17533,58 @@
         }
       }
     },
+    "A fork of Tinycast, the native macOS launcher by Abue Ammar, maintained by Egor Remezov." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Fork von Tinycast, dem nativen macOS-Launcher von Abue Ammar, gepflegt von Egor Remezov."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un fork de Tinycast, el lanzador nativo para macOS de Abue Ammar, mantenido por Egor Remezov."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un fork de Tinycast, le lanceur natif pour macOS d’Abue Ammar, maintenu par Egor Remezov."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abue Ammar によるネイティブ macOS ランチャー Tinycast のフォーク。メンテナンスは Egor Remezov。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abue Ammar의 네이티브 macOS 런처 Tinycast의 포크로, Egor Remezov가 관리합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um fork do Tinycast, o iniciador nativo para macOS de Abue Ammar, mantido por Egor Remezov."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Форк Tinycast, нативного лаунчера для macOS от Abue Ammar. Поддерживает Egor Remezov."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinycast 的分支，Tinycast 是 Abue Ammar 开发的原生 macOS 启动器，此分支由 Egor Remezov 维护。"
+          }
+        }
+      }
+    },
     "A New Conversation" : {
       "localizations" : {
         "de" : {
@@ -31339,6 +31391,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中日韩符号"
+          }
+        }
+      }
+    },
+    "Copied “%@”. Run it in Terminal to update." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ kopiert. Führe den Befehl im Terminal aus, um zu aktualisieren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se copió «%@». Ejecútalo en Terminal para actualizar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » copié. Exécutez-le dans Terminal pour mettre à jour."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」をコピーしました。ターミナルで実行するとアップデートされます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”을(를) 복사했습니다. 터미널에서 실행하면 업데이트됩니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” copiado. Execute no Terminal para atualizar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировано «%@». Выполни в Терминале, чтобы обновиться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已复制“%@”。在终端中运行即可更新。"
           }
         }
       }
@@ -63985,6 +64089,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "永久"
+          }
+        }
+      }
+    },
+    "Fork Maintainer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fork-Betreuer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responsable del fork"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mainteneur du fork"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォークのメンテナー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포크 관리자"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenedor do fork"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автор форка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分支维护者"
           }
         }
       }
@@ -99323,6 +99479,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "组织者"
+          }
+        }
+      }
+    },
+    "Original Project" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ursprüngliches Projekt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyecto original"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet d’origine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元のプロジェクト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 프로젝트"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto original"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оригинальный проект"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原始项目"
           }
         }
       }
@@ -136383,6 +136591,58 @@
         }
       }
     },
+    "This Fork" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Fork"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este fork"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fork"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォーク"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 포크"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este fork"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот форк"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此分支"
+          }
+        }
+      }
+    },
     "This Mac" : {
       "localizations" : {
         "de" : {
@@ -157005,6 +157265,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "居中"
+          }
+        }
+      }
+    },
+    "© 2026 Abue Ammar · Fork by Egor Remezov · Released under AGPL-3.0" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · Fork von Egor Remezov · Veröffentlicht unter AGPL-3.0"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · Fork de Egor Remezov · Publicado bajo AGPL-3.0"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · Fork par Egor Remezov · Publié sous AGPL-3.0"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · フォーク: Egor Remezov · AGPL-3.0 で公開"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · 포크: Egor Remezov · AGPL-3.0으로 배포"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · Fork de Egor Remezov · Publicado sob AGPL-3.0"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · Форк: Egor Remezov · Распространяется по AGPL-3.0"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Abue Ammar · 分支维护：Egor Remezov · 以 AGPL-3.0 发布"
           }
         }
       }

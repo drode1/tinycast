@@ -15,7 +15,7 @@ cask "tinycast" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   # The official homebrew/cask tinycast has the same token; install this one by its full name,
   # drode1/tinycast/tinycast. Both install Tinycast.app, so only one can be installed.
@@ -24,9 +24,8 @@ cask "tinycast" do
   app "Tinycast.app"
 
   # The fork is ad-hoc signed and not notarized, so Gatekeeper would refuse the quarantined copy.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Tinycast.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Tinycast.app"]
   end
 
   uninstall quit: "com.abueammar.tinycast"

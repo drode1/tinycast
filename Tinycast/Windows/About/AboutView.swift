@@ -24,7 +24,6 @@ struct AboutView: View {
                 .settingsAnchor(.aboutAbout)
                 updates
                 links
-                support
             }
             .formStyle(.grouped)
             .settingsScrollTarget(.about)
@@ -60,7 +59,7 @@ struct AboutView: View {
                     )
             }
 
-            Text("A native macOS launcher built for productivity. Fast, lightweight, and open source.")
+            Text("A fork of Tinycast, the native macOS launcher by Abue Ammar, maintained by Egor Remezov.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -119,27 +118,6 @@ struct AboutView: View {
         }
     }
 
-    private var support: some View {
-        Section {
-            HStack(spacing: Theme.Spacing.xl) {
-                tile("heart.fill", tint: Theme.Colors.brand)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    SettingsRowTitle(.aboutLinks, "Support")
-                        .font(.body.weight(.medium))
-                    Text("If it earns a place on your Mac, consider supporting its development.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: Theme.Spacing.lg)
-                Button("Support…") { mainApp.send(.showSupport) }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.Colors.brand)
-            }
-            .padding(.vertical, Theme.Spacing.xs)
-        }
-    }
-
     /// Both tints are fixed hues, so an alpha on them holds up in both appearances.
     private func tile(_ symbol: String, tint: Color) -> some View {
         RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
@@ -153,7 +131,7 @@ struct AboutView: View {
     }
 
     private var footer: some View {
-        Text("© 2026 Abue Ammar · Released under AGPL-3.0")
+        Text("© 2026 Abue Ammar · Fork by Egor Remezov · Released under AGPL-3.0")
             .font(.caption2)
             .foregroundStyle(.tertiary)
     }
@@ -174,23 +152,17 @@ private struct AboutLink: Identifiable {
 
     static let all: [AboutLink] = [
         AboutLink(
-            id: "website", glyph: .symbol("globe"), title: String(localized: "Website"),
-            detail: "tinycast.dev",
-            url: URL(string: "https://tinycast.dev/")!),
+            id: "fork", glyph: .brand("BrandGitHub"), title: String(localized: "This Fork"),
+            detail: "github.com/drode1/tinycast",
+            url: URL(string: "https://github.com/drode1/tinycast")!),
         AboutLink(
-            id: "github", glyph: .brand("BrandGitHub"), title: "GitHub",
-            detail: "github.com/abue-ammar/tinycast",
-            url: URL(string: "https://github.com/abue-ammar/tinycast")!),
+            id: "maintainer", glyph: .symbol("person.crop.circle"),
+            title: String(localized: "Fork Maintainer"), detail: "Egor Remezov · github.com/drode1",
+            url: URL(string: "https://github.com/drode1")!),
         AboutLink(
-            id: "discord", glyph: .brand("BrandDiscord"), title: "Discord",
-            detail: String(localized: "Join the Tinycast community"),
-            url: URL(string: "https://discord.gg/v2Eeb4QQy3")!),
-        AboutLink(
-            id: "x", glyph: .brand("BrandX"), title: "X", detail: "@abue_ammar",
-            url: URL(string: "https://x.com/abue_ammar")!),
-        AboutLink(
-            id: "email", glyph: .symbol("envelope"), title: String(localized: "Email"),
-            detail: "hello@tinycast.dev", url: URL(string: "mailto:hello@tinycast.dev")!)
+            id: "upstream", glyph: .symbol("arrow.triangle.branch"),
+            title: String(localized: "Original Project"), detail: "github.com/abue-ammar/tinycast",
+            url: URL(string: "https://github.com/abue-ammar/tinycast")!)
     ]
 }
 

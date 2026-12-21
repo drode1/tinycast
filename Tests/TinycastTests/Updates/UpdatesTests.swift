@@ -114,7 +114,6 @@ struct UpdatesTests {
 
     @Test(arguments: [
         Release(tag: "v0.3.0", draft: true), Release(tag: "v0.3.0", assets: []),
-        Release(tag: "v0.3.0", assets: ["Tinycast-0.3.0.dmg"]),
         Release(tag: "v0.3.0", assets: ["Tinycast-Universal-0.3.0.zip"]),
         Release(tag: "v0.3.0", assets: ["Tinycast-0.2.0.zip"]),
         Release(tag: "nightly"), Release(tag: "v0.3.0-beta.1")
@@ -122,6 +121,22 @@ struct UpdatesTests {
     private func theFeedSkipsUninstallableReleases(_ release: Release) throws {
         let body = try JSONEncoder().encode([release])
         #expect(ReleaseFeed.newest(from: body, channel: .stable) == nil)
+    }
+
+    @Test func aDMGOnlyForkReleaseIsOfferedForHomebrew() throws {
+        let body = try JSONEncoder().encode([Release(tag: "v0.3.0", assets: ["Tinycast-0.3.0.dmg"])])
+        let release = try #require(ReleaseFeed.newest(from: body, channel: .stable))
+        #expect(release.assetURL.lastPathComponent == "Tinycast-0.3.0.dmg")
+        #expect(release.installsWithHomebrew)
+    }
+
+    @Test func aZipStaysTheInAppUpdateWhenBothAreAttached() throws {
+        let body = try JSONEncoder().encode([
+            Release(tag: "v0.3.0", assets: ["Tinycast-0.3.0.dmg", "Tinycast-0.3.0.zip"])
+        ])
+        let release = try #require(ReleaseFeed.newest(from: body, channel: .stable))
+        #expect(release.assetURL.lastPathComponent == "Tinycast-0.3.0.zip")
+        #expect(!release.installsWithHomebrew)
     }
 
     @Test func aBadEntryDoesNotHideAnInstallableRelease() throws {

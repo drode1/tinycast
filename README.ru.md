@@ -51,6 +51,10 @@ Electron, без телеметрии. Всё, что не перечислен�
   в Bitwarden (Paste Password) вставляет пароль, а не открывает выбор папки
   ([обсуждение #1970 в upstream](https://github.com/abue-ammar/tinycast/discussions/1970)).
 - **Нет плашки «Raycast extensions will be removed»** в лаунчере, потому что расширения остаются.
+- **Снова вставляются пароли.** Вставка из менеджера паролей доходит до поля пароля: upstream
+  [#2117](https://github.com/abue-ammar/tinycast/pull/2117) запрещал ⌘V, когда фокус в поле пароля.
+- **About показывает форк:** его репозиторий, автора форка и оригинальный проект, без сайта,
+  Discord, X и кнопки Support из upstream.
 
 ## Установка
 
@@ -72,7 +76,8 @@ brew install --cask drode1/tinycast/tinycast
 - Сборка подписана ad hoc, без Developer ID и без нотаризации. Cask снимает флаг карантина, а
   после обновления macOS может снова попросить доступ Accessibility.
 - Синхронизация через iCloud недоступна.
-- Встроенный апдейтер форк не обновляет, это делает Homebrew.
+- Check for Updates смотрит релизы этого форка. Кнопка **Update** копирует команду
+  `brew upgrade --cask drode1/tinycast/tinycast`, её нужно выполнить в Терминале.
 - Не ставь и не открывай на том же Mac официальный Tinycast новее 0.22.0. У него тот же
   bundle id, и при первом запуске он предложит удалить расширения Raycast или заменить форк.
 

@@ -65,6 +65,9 @@ jobs:
             -only-testing:TinycastTests/PasteboardTests \
             -only-testing:TinycastTests/SettingsFileTests \
             -only-testing:TinycastTests/SettingsBackupTests \
+            -only-testing:TinycastTests/SettingsHistoryTests \
+            -only-testing:TinycastTests/UpdatesTests \
+            -only-testing:TinycastTests/UpdateCheckTests \
             test
 
       - name: Build app

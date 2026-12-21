@@ -7,6 +7,9 @@ struct AvailableRelease: Codable, Hashable, Sendable {
     let assetSize: Int64
     let signatureURL: URL?
     let publishedAt: Date?
+
+    /// The fork publishes only a DMG, which Homebrew installs; the in-app installer takes a zip.
+    var installsWithHomebrew: Bool { assetURL.pathExtension == "dmg" }
 }
 
 /// Nothing throws: an unusable body means nothing to install, and the pump retries.
@@ -15,7 +18,7 @@ enum ReleaseFeed {
     /// The fork publishes no update zip, so Homebrew (`brew upgrade`) is what updates it.
     static let repository = "drode1/tinycast"
 
-    /// The newest release this channel accepts, ignoring drafts and anything without a usable zip.
+    /// The newest release this channel accepts, ignoring drafts and anything without a zip or DMG.
     static func newest(from data: Data, channel: ReleaseChannel) -> AvailableRelease? {
         guard let entries = try? JSONDecoder().decode([Entry].self, from: data) else { return nil }
         return
@@ -37,7 +40,12 @@ enum ReleaseFeed {
             version.isPrerelease == entry.prerelease
         else { return nil }
         let archive = "Tinycast-\(version).zip"
-        guard let asset = entry.assets.first(where: { $0.name == archive }) else { return nil }
+        // A fork release carries only the DMG: still offered, and Homebrew installs it.
+        let disk = "Tinycast-\(version).dmg"
+        guard
+            let asset = entry.assets.first(where: { $0.name == archive })
+                ?? entry.assets.first(where: { $0.name == disk })
+        else { return nil }
         return AvailableRelease(
             version: version,
             tag: entry.tagName,

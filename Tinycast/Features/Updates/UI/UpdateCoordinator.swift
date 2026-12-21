@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import os
 
@@ -83,6 +84,7 @@ final class UpdateCoordinator {
 
     func install() {
         guard let release = pendingRelease else { return }
+        if release.installsWithHomebrew { return installWithHomebrew() }
         stage = .installing(release, .downloading(received: 0, expected: release.assetSize))
         staged = nil
         let installer = self.installer
@@ -104,6 +106,17 @@ final class UpdateCoordinator {
                 self?.stage = .failed(.downloadFailed(error.localizedDescription))
             }
         }
+    }
+
+    /// The fork's DMG is Homebrew's to install: hand over the command rather than a broken download.
+    static let homebrewUpgradeCommand = "brew upgrade --cask drode1/tinycast/tinycast"
+
+    private func installWithHomebrew() {
+        let command = Self.homebrewUpgradeCommand
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(command, forType: .string)
+        stage = .idle
+        core.showMessage(String(localized: "Copied “\(command)”. Run it in Terminal to update."))
     }
 
     func dismiss() {
