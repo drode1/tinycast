@@ -119,6 +119,9 @@ jobs:
             Casks/tinycast.rb
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/tinycast.rb
+          # The build badge shows the checks of the released tag, not of whichever run came last.
+          sed -i '' -E "s#(checks-status/drode1/tinycast/|drode1/tinycast/releases/tag/)v[0-9][0-9.]*#\1v${VERSION}#g" \
+            README.md README.ru.md
+          git add Casks/tinycast.rb README.md README.ru.md
           git commit -m "Cask: tinycast ${VERSION}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
