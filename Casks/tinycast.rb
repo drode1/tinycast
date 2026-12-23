@@ -23,7 +23,7 @@ cask "tinycast" do
 
   app "Tinycast.app"
 
-  # The fork is ad-hoc signed and not notarized, so Gatekeeper would refuse the quarantined copy.
+  # The fork is self-signed and not notarized, so Gatekeeper would refuse the quarantined copy.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Tinycast.app"]
   end

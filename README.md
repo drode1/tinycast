@@ -75,8 +75,11 @@ same.
 
 Things to know:
 
-- The build is signed ad hoc, not with a Developer ID and not notarized. The cask clears the
-  quarantine flag, and macOS may ask for Accessibility again after an update.
+- The build is signed with the fork's own self-signed certificate, not with a Developer ID, and it
+  is not notarized. The cask clears the quarantine flag; a DMG downloaded by hand needs
+  right-click → Open the first time. Because the certificate stays the same, macOS keeps the
+  Accessibility grant across updates. After moving from an ad hoc build (0.22.3 and earlier), grant
+  Accessibility once more: remove Tinycast from the list in System Settings and add it again.
 - iCloud sync is not available.
 - Check for Updates looks at this fork's releases. Its **Update** button copies
   `brew upgrade --cask drode1/tinycast/tinycast` for you to run in Terminal.
@@ -84,6 +87,10 @@ Things to know:
   bundle id and on first launch offers to remove the Raycast extensions or replace this fork.
 
 ## Releasing
+
+Once, on your Mac: `./Scripts/fork-create-signing-identity.sh` creates the fork's signing
+certificate, keeps a copy in your login keychain and stores it as the `FORK_SIGNING_P12_BASE64` and
+`FORK_SIGNING_P12_PASSWORD` Actions secrets. Without them the workflow falls back to ad hoc signing.
 
 Actions → **Fork release** → Run workflow, with a new version such as `0.22.1`. The workflow runs
 the fork's tests, builds and packages `Tinycast-<version>.dmg`, publishes the GitHub release

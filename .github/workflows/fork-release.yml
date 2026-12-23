@@ -70,15 +70,32 @@ jobs:
             -only-testing:TinycastTests/UpdateCheckTests \
             test
 
+      # A stable identity keeps macOS's Accessibility grant across updates; ad-hoc changes every build.
+      # The secrets come from Scripts/fork-create-signing-identity.sh. Without them the build is ad hoc.
+      - name: Import the fork's signing identity
+        id: signing
+        env:
+          P12_BASE64: ${{ secrets.FORK_SIGNING_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.FORK_SIGNING_P12_PASSWORD }}
+        run: |
+          if [ -z "$P12_BASE64" ] || [ -z "$P12_PASSWORD" ]; then
+            echo "::warning::No fork signing secrets: signing ad hoc, so macOS forgets Accessibility on update."
+            echo "identity=-" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ./Scripts/import-signing-identity.sh
+          echo "identity=Tinycast Fork drode1" >> "$GITHUB_OUTPUT"
+
       - name: Build app
         env:
           VERSION: ${{ steps.meta.outputs.base_version }}
+          IDENTITY: ${{ steps.signing.outputs.identity }}
         run: |
           xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Release \
             -destination "platform=macOS,arch=arm64" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
-            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$IDENTITY" DEVELOPMENT_TEAM= \
             OTHER_CODE_SIGN_FLAGS="--timestamp=none" \
             MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             build
@@ -89,6 +106,8 @@ jobs:
         run: |
           APP="$RUNNER_TEMP/DerivedData/Build/Products/Release/Tinycast.app"
           codesign --verify --deep --strict "$APP"
+          # The designated requirement is what macOS's privacy settings remember the app by.
+          codesign --display --requirements - "$APP"
           mkdir -p dist
           ./Scripts/make-dmg.sh "$APP" "dist/${DMG_FILE}"
           shasum -a 256 "dist/${DMG_FILE}"
@@ -105,7 +124,7 @@ jobs:
 
           Install: \`brew tap drode1/tinycast https://github.com/drode1/tinycast && brew install --cask drode1/tinycast/tinycast\`
 
-          Ad-hoc signed, not notarized. The cask clears the quarantine flag after install."
+          Not notarized: the cask clears the quarantine flag after install."
 
       - name: Point the cask at this release
         env:
