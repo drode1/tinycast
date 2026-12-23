@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/drode1/tinycast/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/drode1/tinycast?sort=semver&amp;display_name=tag&amp;label=release"></a>
-  <a href="https://github.com/drode1/tinycast/releases/tag/v0.22.3"><img alt="Release build" src="https://img.shields.io/github/checks-status/drode1/tinycast/v0.22.3?label=build"></a>
+  <a href="https://github.com/drode1/tinycast/actions/workflows/fork-release.yml"><img alt="Release build" src="https://img.shields.io/github/actions/workflow/status/drode1/tinycast/fork-release.yml?branch=main&amp;label=build"></a>
   <img alt="macOS 26 or later" src="https://img.shields.io/badge/macOS-26%2B-black?logo=apple">
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
 </p>
