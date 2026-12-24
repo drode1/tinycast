@@ -1,7 +1,7 @@
 # Updated by .github/workflows/fork-release.yml on every fork release.
 cask "tinycast" do
-  version "0.22.3"
-  sha256 "0d3d457844bf0aabb59b6ecf27c6afcd993e1eccfb7df69f0fff152eb1437087"
+  version "0.22.4"
+  sha256 "b7d49c9d43892551db7e44e72aceac63c375f9f0a26ca490ee0e91f9c979f298"
 
   url "https://github.com/drode1/tinycast/releases/download/v#{version}/Tinycast-#{version}.dmg"
   name "Tinycast (drode1 fork)"
