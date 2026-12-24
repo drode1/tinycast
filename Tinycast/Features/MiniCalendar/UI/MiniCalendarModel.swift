@@ -1,8 +1,7 @@
 import Foundation
 import Observation
 
-/// What the mini calendar shows: the selected day, what falls around it, and the open form.
-/// The panel and the palette screen read one model, so both stand on the same day.
+/// The selected day, what falls around it and the open form; panel and palette read one.
 @MainActor
 @Observable
 final class MiniCalendarModel {
