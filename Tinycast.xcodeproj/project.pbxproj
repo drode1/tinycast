@@ -1203,6 +1203,21 @@
 		FF42AF572BA0BFEFCFCE5901 /* WindowLayoutGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFF7FC0E52E9082006614E0D /* WindowLayoutGeometry.swift */; };
 		FF8EC161CF36E5F11605A464 /* PaletteShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67AEA9D6B192AF70CB342B70 /* PaletteShortcutTests.swift */; };
 		FF934DD9FBD8F26BAB72ACD1 /* SymbolImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EC07E163CE4F3D11FE7225 /* SymbolImage.swift */; };
+		F623B0B078C6DD53AC6814CF /* BoardDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857C83843F6406B04A017601 /* BoardDraft.swift */; };
+		637838D75C9F657CADBD2AA4 /* BoardItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844DC529AFB6B11D12B431B2 /* BoardItem.swift */; };
+		8452B6F2CCF1A2791065EE32 /* BoardKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD00D6EE359B59B5E2C3EEF /* BoardKey.swift */; };
+		04AB12FCA56529D4A54E0724 /* MonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E111CC7126AE750EC7EED9E /* MonthGrid.swift */; };
+		47E09D6727D9F2CA48DFC639 /* CalendarStore+MiniCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8D8475DC5323DF1F709C1 /* CalendarStore+MiniCalendar.swift */; };
+		ACBED4BDDB7E3454372700D6 /* MiniCalendarSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A4448149FEAABBD60BF42 /* MiniCalendarSettingsSection.swift */; };
+		A0CC99A084B02BF4282C0FF0 /* CalendarBoardScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE39C7AB0F9E838EC5924324 /* CalendarBoardScreen.swift */; };
+		F38CABC895D42FFE0C762254 /* MiniCalendarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677E4DDDF06BB9AD0E6A0C7F /* MiniCalendarController.swift */; };
+		C3CB08DF3B641F5672403926 /* MiniCalendarEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8218D39A7C7CFEED88CBD95B /* MiniCalendarEditorView.swift */; };
+		A5B2D7EF9DCC49EC47715A6E /* MiniCalendarListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7B3CD0A15BADDCAC8658ABD /* MiniCalendarListView.swift */; };
+		F7651E7E9E2BE15C86D8479A /* MiniCalendarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F4DAA3470780BFD6731DA15 /* MiniCalendarModel.swift */; };
+		5B7A761EB4A0C6B031E5D8C3 /* MiniCalendarMonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D04AC7A6C3665FECDB991630 /* MiniCalendarMonthView.swift */; };
+		9F79DB7E480ACBEB2E577D33 /* MiniCalendarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41BDAC02E20716A992D5768D /* MiniCalendarPanel.swift */; };
+		1B58DA13F0D178CBC1E3C983 /* MiniCalendarPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C29EB17A9D00612F063C475 /* MiniCalendarPanelView.swift */; };
+		E791AB37E2B00D6020727A4C /* MiniCalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60BF51EECAC82028B757D84D /* MiniCalendarTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2441,6 +2456,21 @@
 		FE41DC04958D7C2FF8C47F62 /* CustomCommandCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCommandCoordinator.swift; sourceTree = "<group>"; };
 		FE72CE02F853ACE956627347 /* SystemAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAction.swift; sourceTree = "<group>"; };
 		FF447647B325A119F2B3BCD1 /* UnitCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitCategory.swift; sourceTree = "<group>"; };
+		857C83843F6406B04A017601 /* BoardDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardDraft.swift; sourceTree = "<group>"; };
+		844DC529AFB6B11D12B431B2 /* BoardItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardItem.swift; sourceTree = "<group>"; };
+		DCD00D6EE359B59B5E2C3EEF /* BoardKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardKey.swift; sourceTree = "<group>"; };
+		8E111CC7126AE750EC7EED9E /* MonthGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGrid.swift; sourceTree = "<group>"; };
+		D5B8D8475DC5323DF1F709C1 /* CalendarStore+MiniCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CalendarStore+MiniCalendar.swift"; sourceTree = "<group>"; };
+		A15A4448149FEAABBD60BF42 /* MiniCalendarSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarSettingsSection.swift; sourceTree = "<group>"; };
+		CE39C7AB0F9E838EC5924324 /* CalendarBoardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarBoardScreen.swift; sourceTree = "<group>"; };
+		677E4DDDF06BB9AD0E6A0C7F /* MiniCalendarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarController.swift; sourceTree = "<group>"; };
+		8218D39A7C7CFEED88CBD95B /* MiniCalendarEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarEditorView.swift; sourceTree = "<group>"; };
+		F7B3CD0A15BADDCAC8658ABD /* MiniCalendarListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarListView.swift; sourceTree = "<group>"; };
+		3F4DAA3470780BFD6731DA15 /* MiniCalendarModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarModel.swift; sourceTree = "<group>"; };
+		D04AC7A6C3665FECDB991630 /* MiniCalendarMonthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarMonthView.swift; sourceTree = "<group>"; };
+		41BDAC02E20716A992D5768D /* MiniCalendarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarPanel.swift; sourceTree = "<group>"; };
+		4C29EB17A9D00612F063C475 /* MiniCalendarPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarPanelView.swift; sourceTree = "<group>"; };
+		60BF51EECAC82028B757D84D /* MiniCalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -4074,6 +4104,7 @@
 				BA669D4B00DB3E024136BC86 /* Widgets */,
 				CBA05AA0E4FE94ADE97BC7E5 /* WindowManagement */,
 				30AC9F80FBCCB573EE458A7E /* WindowSwitcher */,
+				6AD7D29ACE7DD4A3E5E3E119 /* MiniCalendar */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -4383,6 +4414,7 @@
 				A5AD2022BCA475D364F749A2 /* WindowManagement */,
 				5069EB6A65E429E07AC9B656 /* WindowSwitcher */,
 				E6373F8D244C980546046F95 /* Fixtures */,
+				8D4DF8A87F3B02C8BAC3D4F2 /* MiniCalendar */,
 			);
 			path = TinycastTests;
 			sourceTree = "<group>";
@@ -5244,6 +5276,67 @@
 				2B154C9F1BC46B39E2283527 /* RaycastClipboardImport.swift */,
 			);
 			path = Model;
+			sourceTree = "<group>";
+		};
+		6AD7D29ACE7DD4A3E5E3E119 /* MiniCalendar */ = {
+			isa = PBXGroup;
+			children = (
+				68A310B277440A9C1EBC0BD8 /* Model */,
+				C645CF7013B5ABA0A3AED38F /* Service */,
+				3566BE48025A2DFD0FB2E88B /* Settings */,
+				568EA5EDA47419B10B755617 /* UI */,
+			);
+			path = MiniCalendar;
+			sourceTree = "<group>";
+		};
+		68A310B277440A9C1EBC0BD8 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				857C83843F6406B04A017601 /* BoardDraft.swift */,
+				844DC529AFB6B11D12B431B2 /* BoardItem.swift */,
+				DCD00D6EE359B59B5E2C3EEF /* BoardKey.swift */,
+				8E111CC7126AE750EC7EED9E /* MonthGrid.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		C645CF7013B5ABA0A3AED38F /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				D5B8D8475DC5323DF1F709C1 /* CalendarStore+MiniCalendar.swift */,
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		3566BE48025A2DFD0FB2E88B /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A15A4448149FEAABBD60BF42 /* MiniCalendarSettingsSection.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		568EA5EDA47419B10B755617 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				CE39C7AB0F9E838EC5924324 /* CalendarBoardScreen.swift */,
+				677E4DDDF06BB9AD0E6A0C7F /* MiniCalendarController.swift */,
+				8218D39A7C7CFEED88CBD95B /* MiniCalendarEditorView.swift */,
+				F7B3CD0A15BADDCAC8658ABD /* MiniCalendarListView.swift */,
+				3F4DAA3470780BFD6731DA15 /* MiniCalendarModel.swift */,
+				D04AC7A6C3665FECDB991630 /* MiniCalendarMonthView.swift */,
+				41BDAC02E20716A992D5768D /* MiniCalendarPanel.swift */,
+				4C29EB17A9D00612F063C475 /* MiniCalendarPanelView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		8D4DF8A87F3B02C8BAC3D4F2 /* MiniCalendar */ = {
+			isa = PBXGroup;
+			children = (
+				60BF51EECAC82028B757D84D /* MiniCalendarTests.swift */,
+			);
+			path = MiniCalendar;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -6451,6 +6544,20 @@
 				EBEE0D4CF84E9A9676002070 /* WindowTarget.swift in Sources */,
 				902E16DA6E408318597CD000 /* WindowZOrder.swift in Sources */,
 				6CDA82FD63F87D07E30E3F82 /* Zlib.swift in Sources */,
+				F623B0B078C6DD53AC6814CF /* BoardDraft.swift in Sources */,
+				637838D75C9F657CADBD2AA4 /* BoardItem.swift in Sources */,
+				8452B6F2CCF1A2791065EE32 /* BoardKey.swift in Sources */,
+				04AB12FCA56529D4A54E0724 /* MonthGrid.swift in Sources */,
+				47E09D6727D9F2CA48DFC639 /* CalendarStore+MiniCalendar.swift in Sources */,
+				ACBED4BDDB7E3454372700D6 /* MiniCalendarSettingsSection.swift in Sources */,
+				A0CC99A084B02BF4282C0FF0 /* CalendarBoardScreen.swift in Sources */,
+				F38CABC895D42FFE0C762254 /* MiniCalendarController.swift in Sources */,
+				C3CB08DF3B641F5672403926 /* MiniCalendarEditorView.swift in Sources */,
+				A5B2D7EF9DCC49EC47715A6E /* MiniCalendarListView.swift in Sources */,
+				F7651E7E9E2BE15C86D8479A /* MiniCalendarModel.swift in Sources */,
+				5B7A761EB4A0C6B031E5D8C3 /* MiniCalendarMonthView.swift in Sources */,
+				9F79DB7E480ACBEB2E577D33 /* MiniCalendarPanel.swift in Sources */,
+				1B58DA13F0D178CBC1E3C983 /* MiniCalendarPanelView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -6631,6 +6738,7 @@
 				80291DB98AF16D610B5AE996 /* WindowRoomTests+Stores.swift in Sources */,
 				2334083EE02B8BE48D4A2EAC /* WindowRoomTests.swift in Sources */,
 				0C9D1638A6DDC0BA0F4DA203 /* WindowSwitchTests.swift in Sources */,
+				E791AB37E2B00D6020727A4C /* MiniCalendarTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

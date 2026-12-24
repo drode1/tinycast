@@ -163,7 +163,7 @@ final class CalendarCoordinator {
         armAutoJoin()
         let watched =
             paletteVisible || settings.calendarMenuBarDisplay != .disabled
-            || settings.autoJoinMeetings
+            || settings.autoJoinMeetings || settings.miniCalendarEnabled
         guard settings.calendarEnabled, watched else {
             clock.stop()
             return

@@ -207,6 +207,8 @@ final class LauncherCoordinator {
             calendarCoordinator.copyNextMeetingLink()
         case .mySchedule:
             calendarCoordinator.showSchedule()
+        case .miniCalendar:
+            core.miniCalendar.showInPalette()
         case .openInCalendar:
             calendarCoordinator.openNextMeetingInCalendar()
         case .createEvent:

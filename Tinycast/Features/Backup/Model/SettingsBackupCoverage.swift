@@ -76,6 +76,12 @@ enum SettingsBackupCoverage {
         "menuBarLinkedEventsOnly": .menuBarLinkedEventsOnly,
         "calendarMenuBarHidesWhenEmpty": .calendarMenuBarHidesWhenEmpty,
         "hideCurrentEvent": .hideCurrentEvent,
+        "miniCalendarEnabled": .miniCalendarEnabled,
+        "miniCalendarFirstWeekday": .miniCalendarFirstWeekday,
+        "miniCalendarRows": .miniCalendarRows,
+        "miniCalendarListDays": .miniCalendarListDays,
+        "miniCalendarHighlightedDays": .miniCalendarHighlightedDays,
+        "miniCalendarShowsWeekNumbers": .miniCalendarShowsWeekNumbers,
         "supportReminders": .supportReminders
     ]
 

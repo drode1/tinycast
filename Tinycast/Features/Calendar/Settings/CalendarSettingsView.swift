@@ -132,6 +132,9 @@ struct CalendarSettingsView: View {
             }
             .settingsEnabled(settings.calendarEnabled)
 
+            MiniCalendarSettingsSection()
+                .settingsEnabled(settings.calendarEnabled)
+
             FeatureCommandsSection(owner: .calendar, anchor: .calendarCommands)
                 .settingsEnabled(settings.calendarEnabled)
 

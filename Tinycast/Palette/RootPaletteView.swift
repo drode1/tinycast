@@ -98,6 +98,8 @@ struct RootPaletteView: View {
             return ScheduleScreen(
                 store: calendarStore, clock: meetingClock, core: core, vm: vm,
                 openActions: openActions)
+        case .calendarBoard:
+            return CalendarBoardScreen(controller: core.miniCalendar, vm: vm)
         case .eventEditor:
             return EventEditorScreen(
                 coordinator: core.calendarCoordinator, openMenuCorner: menuCorner,

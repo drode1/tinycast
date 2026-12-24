@@ -24,6 +24,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case define = "command:define"
     case joinNextMeeting = "command:join-next-meeting"
     case mySchedule = "command:my-schedule"
+    case miniCalendar = "command:mini-calendar"
     case createEvent = "command:create-event"
     case copyMeetingLink = "command:copy-meeting-link"
     case openInCalendar = "command:open-in-calendar"
@@ -102,6 +103,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .define: return "Define Word"
         case .joinNextMeeting: return "Join Next Meeting"
         case .mySchedule: return "My Schedule"
+        case .miniCalendar: return "Mini Calendar"
         case .createEvent: return "Create Event"
         case .copyMeetingLink: return "Copy Meeting Link"
         case .openInCalendar: return "Open in Calendar"
@@ -152,7 +154,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .runShellCommand, .createCustomCommand, .searchCustomCommands: return "terminal.fill"
         case .define: return "book.closed.fill"
         case .joinNextMeeting: return "video.fill"
-        case .mySchedule: return "calendar"
+        case .mySchedule, .miniCalendar: return "calendar"
         case .createEvent: return "calendar.badge.plus"
         case .copyMeetingLink: return "link"
         case .openInCalendar: return "calendar.badge.clock"
@@ -199,7 +201,8 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
             return .graphite
         case .openCamera, .settings, .about: return .gray
         case .define, .searchSnippets, .createSnippet: return .brown
-        case .joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar, .quit:
+        case .joinNextMeeting, .mySchedule, .miniCalendar, .createEvent, .copyMeetingLink,
+            .openInCalendar, .quit:
             return .red
         case .showNotes, .createNote, .searchNotes: return .yellow
         case .createWindowLayout, .captureWindowLayout, .switchRoom, .createRoom,

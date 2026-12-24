@@ -1,0 +1,61 @@
+name: Fork check
+
+# Builds and tests a feature branch of the fork. It publishes nothing: releases are fork-release.yml.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - mini-calendar
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.repository != 'abue-ammar/tinycast'
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select Xcode 27
+        run: ./Scripts/select-xcode.sh
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
+            -destination "platform=macOS,arch=arm64" \
+            -derivedDataPath "$RUNNER_TEMP/TestData" \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            test 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # Annotations carry the reason out of the log, where the checks API can read it.
+      - name: Report what failed
+        if: failure()
+        run: |
+          grep -E "error:|✘|Test Case .* failed|\*\* (BUILD|TEST) FAILED" "$RUNNER_TEMP/build.log" \
+            | sed "s|$GITHUB_WORKSPACE/||" | sort -u | head -9 \
+            | while IFS= read -r line; do echo "::error::${line:0:900}"; done
+
+      - name: Report warnings in the mini calendar
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/build.log" ] || exit 0
+          grep -E "MiniCalendar.*warning:" "$RUNNER_TEMP/build.log" \
+            | sed "s|$GITHUB_WORKSPACE/||" | sort -u | head -9 \
+            | while IFS= read -r line; do echo "::warning::${line:0:900}"; done
+
+      - name: Lint
+        if: always()
+        run: |
+          command -v swiftlint >/dev/null || brew install swiftlint
+          set -o pipefail
+          ./Scripts/lint.sh 2>&1 | tee "$RUNNER_TEMP/lint.log" || {
+            grep -E "error|✗|warning.*MiniCalendar" "$RUNNER_TEMP/lint.log" | head -9 \
+              | while IFS= read -r line; do echo "::error::${line:0:900}"; done
+            exit 1
+          }

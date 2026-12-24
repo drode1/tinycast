@@ -42,6 +42,10 @@ Electron, без телеметрии. Всё, что не перечислен�
   [#2144](https://github.com/abue-ammar/tinycast/pull/2144)). В форке рантайм на JavaScriptCore
   сохранён, поэтому расширения из Raycast Store и репозитория `raycast/extensions` по-прежнему
   ставятся и работают.
+- **Мини-календарь.** Settings → Calendar → **Mini Calendar**: месяц с точками событий в своём
+  значке строки меню, под ним события и напоминания дня и форма для новых. Команда **Mini Calendar**
+  показывает тот же месяц в палитре и принимает глобальную горячую клавишу.
+  Подробности: [docs/features/mini-calendar.md](docs/features/mini-calendar.md).
 - **Установка через Homebrew** из собственного тапа форка; сборку делает workflow **Fork release**.
 
 ## Что исправлено

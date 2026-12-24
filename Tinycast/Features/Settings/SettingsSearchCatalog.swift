@@ -636,6 +636,24 @@ enum SettingsSearchCatalog {
             .calendarMenuBar, "Hide Current Event",
             keywords: ["started", "time left", "menubar"]),
         .init(
+            .calendarMiniCalendar, "Mini calendar in the menu bar",
+            keywords: ["month", "grid", "itsycal", "reminders", "panel"]),
+        .init(
+            .calendarMiniCalendar, "First day of week",
+            keywords: ["monday", "sunday", "saturday"]),
+        .init(
+            .calendarMiniCalendar, "Weeks shown",
+            keywords: ["rows", "grid", "month"]),
+        .init(
+            .calendarMiniCalendar, "Event list shows",
+            keywords: ["days", "agenda", "upcoming"]),
+        .init(
+            .calendarMiniCalendar, "Show week numbers",
+            keywords: ["iso", "number"]),
+        .init(
+            .calendarMiniCalendar, "Shaded days",
+            keywords: ["highlight", "weekdays", "workdays", "weekend"]),
+        .init(
             group: .calendarCommands, "Calendar commands",
             keywords: ["shortcut", "launcher", "join", "schedule", "create event"]),
         .init(

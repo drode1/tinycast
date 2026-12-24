@@ -80,6 +80,12 @@ extension SettingsBackup {
             menuBarLinkedEventsOnly: s.menuBarLinkedEventsOnly,
             calendarMenuBarHidesWhenEmpty: s.calendarMenuBarHidesWhenEmpty,
             hideCurrentEvent: s.hideCurrentEvent.rawValue,
+            miniCalendarEnabled: s.miniCalendarEnabled,
+            miniCalendarFirstWeekday: s.miniCalendarFirstWeekday,
+            miniCalendarRows: s.miniCalendarRows,
+            miniCalendarListDays: s.miniCalendarListDays,
+            miniCalendarHighlightedDays: s.miniCalendarHighlightedDays,
+            miniCalendarShowsWeekNumbers: s.miniCalendarShowsWeekNumbers,
             supportReminders: s.supportRemindersEnabled)
 
         let hk = core.hotKeys
@@ -488,6 +494,30 @@ extension SettingsBackup {
         }
         if let raw = s.hideCurrentEvent, let hide = HideCurrentEvent(rawValue: raw) {
             settings.hideCurrentEvent = hide
+            count += 1
+        }
+        if let value = s.miniCalendarEnabled {
+            settings.miniCalendarEnabled = value
+            count += 1
+        }
+        if let value = s.miniCalendarFirstWeekday {
+            settings.miniCalendarFirstWeekday = value
+            count += 1
+        }
+        if let value = s.miniCalendarRows {
+            settings.miniCalendarRows = value
+            count += 1
+        }
+        if let value = s.miniCalendarListDays {
+            settings.miniCalendarListDays = value
+            count += 1
+        }
+        if let value = s.miniCalendarHighlightedDays {
+            settings.miniCalendarHighlightedDays = value
+            count += 1
+        }
+        if let value = s.miniCalendarShowsWeekNumbers {
+            settings.miniCalendarShowsWeekNumbers = value
             count += 1
         }
         if let flag = s.supportReminders {

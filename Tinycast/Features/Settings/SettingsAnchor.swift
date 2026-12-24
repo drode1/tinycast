@@ -112,6 +112,7 @@ extension SettingsAnchor {
     static let calendarCommands = Self(tab: .calendar, title: "Commands")
     static let calendarJoining = Self(tab: .calendar, title: "Joining")
     static let calendarMenuBar = Self(tab: .calendar, title: "Menu Bar")
+    static let calendarMiniCalendar = Self(tab: .calendar, title: "Mini Calendar")
     static let calendarCalendars = Self(tab: .calendar, title: "Calendars")
 
     static let extensionsExtensions = Self(tab: .extensions, title: "Extensions")

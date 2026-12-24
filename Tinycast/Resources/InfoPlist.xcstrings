@@ -302,55 +302,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycast erlaubt Erweiterungen, die du ausführst, deine Erinnerungen zu lesen und zu bearbeiten."
+            "value" : "Tinycast liest und bearbeitet deine Erinnerungen für den Mini-Kalender und die Erweiterungen, die du ausführst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycast lets extensions you run read and edit your reminders."
+            "value" : "Tinycast reads and edits your reminders for the mini calendar and the extensions you run."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycast permite que las extensiones que ejecutas lean y editen tus recordatorios."
+            "value" : "Tinycast lee y edita tus recordatorios para el minicalendario y las extensiones que ejecutas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycast permet aux extensions que vous lancez de lire et de modifier vos rappels."
+            "value" : "Tinycast lit et modifie vos rappels pour le mini-calendrier et les extensions que vous exécutez."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycastは、あなたが実行する拡張機能にリマインダーの読み取りと編集を許可します。"
+            "value" : "Tinycastは、ミニカレンダーと実行する拡張機能のためにリマインダーを読み取り、編集します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycast는 사용자가 실행하는 확장 프로그램이 미리 알림을 읽고 편집할 수 있게 합니다."
+            "value" : "Tinycast는 미니 캘린더와 실행하는 확장 프로그램을 위해 미리 알림을 읽고 편집합니다."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Tinycast permite que as extensões que você executa leiam e editem seus lembretes."
+            "value" : "O Tinycast lê e edita seus lembretes para o minicalendário e as extensões que você executa."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycast позволяет запускаемым вами расширениям читать и редактировать ваши напоминания."
+            "value" : "Tinycast читает и изменяет ваши напоминания для мини-календаря и расширений, которые вы запускаете."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinycast 允许你运行的扩展读取和编辑你的提醒事项。"
+            "value" : "Tinycast 会为迷你日历和你运行的扩展读取并编辑你的提醒事项。"
           }
         }
       }

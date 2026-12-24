@@ -10,6 +10,8 @@ final class CalendarStore {
     private(set) var access: CalendarAccess = Permissions.calendarAccess()
     /// The details page's meeting, re-read with every reload so an edit never shows stale.
     private(set) var details: MeetingDetails?
+    /// Bumped by every reload, for a reader that queries its own window.
+    private(set) var revision = 0
 
     /// Changing it re-reads: nothing may filter a snapshot into a span it never fetched.
     var span: MeetingSpan = .todayAndTomorrow {
@@ -25,7 +27,7 @@ final class CalendarStore {
     private let defaults = UserDefaults.standard
     private let hiddenKey = "hiddenMeetingCalendars"
     /// Exclusions, not inclusions, so a calendar added after this was written defaults to on.
-    private var hiddenCalendarIDs: Set<String>
+    private(set) var hiddenCalendarIDs: Set<String>
 
     /// Built on first use, so a Mac with the feature off never loads EventKit at launch.
     @ObservationIgnored private var eventStore: EKEventStore?
@@ -77,6 +79,21 @@ final class CalendarStore {
         return true
     }
 
+    /// The one store every query and write goes through, built on first use.
+    func ensureStore() -> EKEventStore {
+        let store = eventStore ?? EKEventStore()
+        eventStore = store
+        observeStoreChanges()
+        return store
+    }
+
+    /// A store built before a new grant never sees what it opened up.
+    func rebuildStore() {
+        changeObserver = nil
+        eventStore = nil
+        reload()
+    }
+
     /// EventKit says when to reload; the palette adds one refresh per summon.
     private func observeStoreChanges() {
         guard changeObserver == nil, let eventStore else { return }
@@ -118,7 +135,10 @@ final class CalendarStore {
 
     /// `EKEventStore` is not `Sendable`, so this stays on main; only pure values leave.
     func reload() {
-        defer { refreshDetails() }
+        defer {
+            refreshDetails()
+            revision &+= 1
+        }
         lastReloadAt = Date()
         refreshAccess()
         guard access == .granted else {
@@ -157,7 +177,7 @@ final class CalendarStore {
         onChange?()
     }
 
-    private static func meeting(from event: EKEvent) -> MeetingEvent? {
+    static func meeting(from event: EKEvent) -> MeetingEvent? {
         // A cancelled event is not happening, so it never reaches a surface.
         guard event.status != .canceled, let start = event.startDate, let end = event.endDate,
             let calendar = event.calendar
@@ -179,7 +199,7 @@ final class CalendarStore {
                 account: accountEmail(of: me ?? event.organizer)))
     }
 
-    private static func occurrenceID(of event: EKEvent, start: Date) -> MeetingEvent.ID {
+    static func occurrenceID(of event: EKEvent, start: Date) -> MeetingEvent.ID {
         (event.eventIdentifier ?? event.calendarItemIdentifier)
             + "|\(start.timeIntervalSinceReferenceDate)"
     }

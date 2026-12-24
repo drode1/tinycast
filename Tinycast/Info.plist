@@ -74,7 +74,7 @@
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Tinycast accesses your events to show your schedule and let you join meetings.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>Tinycast lets extensions you run read and edit your reminders.</string>
+	<string>Tinycast reads and edits your reminders for the mini calendar and the extensions you run.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Tinycast uses Bluetooth access only when you run the Toggle Bluetooth action.</string>
 	<key>NSHumanReadableCopyright</key>

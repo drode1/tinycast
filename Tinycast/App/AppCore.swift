@@ -251,6 +251,7 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var calendarCoordinator = CalendarCoordinator(
         store: calendarStore, clock: meetingClock, appIndex: appIndex, settings: settings,
         paletteCoordinator: paletteCoordinator, core: self)
+    @ObservationIgnored private(set) lazy var miniCalendar = MiniCalendarController(core: self)
     @ObservationIgnored private(set) lazy var fileSearchCoordinator = FileSearchCoordinator(
         settings: settings, appIndex: appIndex, session: fileSearch, indexer: fileIndexer,
         palette: palette, paletteCoordinator: paletteCoordinator,
@@ -399,6 +400,7 @@ final class AppCore {
             }
             updateCoordinator.applyEnabled()
             calendarCoordinator.applyEnabled()
+            miniCalendar.apply()
             emojiCoordinator.applyEnabled()
             currencyRates.start()
             updateChecker.onUpdateAvailable = { [weak self] in self?.updateCoordinator.offer($0) }
@@ -884,7 +886,18 @@ final class AppCore {
         track(
             { _ = $0.quickActionsEnabled },
             reproject: { $0.quickActionCoordinator.applyEnabled() })
-        track({ _ = $0.calendarEnabled }, reproject: { $0.calendarCoordinator.applyEnabled() })
+        track(
+            { _ = $0.calendarEnabled },
+            reproject: {
+                $0.calendarCoordinator.applyEnabled()
+                $0.miniCalendar.apply()
+            })
+        track(
+            { _ = $0.miniCalendarEnabled },
+            reproject: {
+                $0.calendarCoordinator.applyClock()
+                $0.miniCalendar.apply()
+            })
         track(
             {
                 _ = $0.calendarShowInLauncher

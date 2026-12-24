@@ -611,6 +611,33 @@ final class AppSettings {
         }
     }
 
+    /// Replaces the calendar's menu bar item with the month panel.
+    var miniCalendarEnabled: Bool {
+        didSet { defaults.set(miniCalendarEnabled, forKey: Key.miniCalendarEnabled.rawValue) }
+    }
+
+    /// `Calendar`'s numbering: 1 is Sunday, 2 is Monday.
+    var miniCalendarFirstWeekday: Int {
+        didSet { defaults.set(miniCalendarFirstWeekday, forKey: Key.miniCalendarFirstWeekday.rawValue) }
+    }
+
+    var miniCalendarRows: Int {
+        didSet { defaults.set(miniCalendarRows, forKey: Key.miniCalendarRows.rawValue) }
+    }
+
+    var miniCalendarListDays: Int {
+        didSet { defaults.set(miniCalendarListDays, forKey: Key.miniCalendarListDays.rawValue) }
+    }
+
+    /// One bit per weekday, Sunday in the lowest.
+    var miniCalendarHighlightedDays: Int {
+        didSet { defaults.set(miniCalendarHighlightedDays, forKey: Key.miniCalendarHighlightedDays.rawValue) }
+    }
+
+    var miniCalendarShowsWeekNumbers: Bool {
+        didSet { defaults.set(miniCalendarShowsWeekNumbers, forKey: Key.miniCalendarShowsWeekNumbers.rawValue) }
+    }
+
     var hideCurrentEvent: HideCurrentEvent {
         didSet { defaults.set(hideCurrentEvent.rawValue, forKey: Key.hideCurrentEvent.rawValue) }
     }
@@ -842,6 +869,12 @@ final class AppSettings {
         case .menuBarLinkedEventsOnly: adopt(\.menuBarLinkedEventsOnly, from: stored)
         case .calendarMenuBarHidesWhenEmpty: adopt(\.calendarMenuBarHidesWhenEmpty, from: stored)
         case .hideCurrentEvent: adopt(\.hideCurrentEvent, from: stored)
+        case .miniCalendarEnabled: adopt(\.miniCalendarEnabled, from: stored)
+        case .miniCalendarFirstWeekday: adopt(\.miniCalendarFirstWeekday, from: stored)
+        case .miniCalendarRows: adopt(\.miniCalendarRows, from: stored)
+        case .miniCalendarListDays: adopt(\.miniCalendarListDays, from: stored)
+        case .miniCalendarHighlightedDays: adopt(\.miniCalendarHighlightedDays, from: stored)
+        case .miniCalendarShowsWeekNumbers: adopt(\.miniCalendarShowsWeekNumbers, from: stored)
         case .aiEnabled: adopt(\.aiEnabled, from: stored)
         case .mcpEnabled: adopt(\.mcpEnabled, from: stored)
         case .quickActionsEnabled: adopt(\.quickActionsEnabled, from: stored)
@@ -1110,6 +1143,15 @@ final class AppSettings {
             defaults.object(forKey: Key.hideCurrentEvent.rawValue)
             .flatMap { $0 as? Int }
             .flatMap(HideCurrentEvent.init(rawValue:)) ?? .dontHide
+        miniCalendarEnabled = defaults.bool(forKey: Key.miniCalendarEnabled.rawValue)
+        miniCalendarFirstWeekday =
+            defaults.object(forKey: Key.miniCalendarFirstWeekday.rawValue) as? Int ?? 2
+        miniCalendarRows = defaults.object(forKey: Key.miniCalendarRows.rawValue) as? Int ?? 7
+        miniCalendarListDays = defaults.object(forKey: Key.miniCalendarListDays.rawValue) as? Int ?? 1
+        // Monday to Friday.
+        miniCalendarHighlightedDays =
+            defaults.object(forKey: Key.miniCalendarHighlightedDays.rawValue) as? Int ?? 0b0111110
+        miniCalendarShowsWeekNumbers = defaults.bool(forKey: Key.miniCalendarShowsWeekNumbers.rawValue)
         navigationEnabled = defaults.bool(forKey: Key.navigationEnabled.rawValue)
         menuSearchDisabledApps =
             defaults.stringArray(forKey: Key.menuSearchDisabledApps.rawValue) ?? []

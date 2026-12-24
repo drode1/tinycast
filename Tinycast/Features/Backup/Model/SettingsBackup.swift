@@ -102,6 +102,12 @@ struct SettingsBackup: Codable {
         var menuBarLinkedEventsOnly: Bool?
         var calendarMenuBarHidesWhenEmpty: Bool?
         var hideCurrentEvent: Int?
+        var miniCalendarEnabled: Bool?
+        var miniCalendarFirstWeekday: Int?
+        var miniCalendarRows: Int?
+        var miniCalendarListDays: Int?
+        var miniCalendarHighlightedDays: Int?
+        var miniCalendarShowsWeekNumbers: Bool?
         // Safe to carry: it silences a prompt rather than granting anything.
         var supportReminders: Bool?
     }

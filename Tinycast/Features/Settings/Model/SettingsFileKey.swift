@@ -128,6 +128,12 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case menuBarLinkedEventsOnly = "calendar.menuBarLinkedEventsOnly"
     case calendarMenuBarHidesWhenEmpty = "calendar.menuBarHidesWhenEmpty"
     case hideCurrentEvent = "calendar.hideCurrentEventAfterMinutes"
+    case miniCalendarEnabled = "calendar.miniCalendar"
+    case miniCalendarFirstWeekday = "calendar.miniCalendarFirstWeekday"
+    case miniCalendarRows = "calendar.miniCalendarWeeks"
+    case miniCalendarListDays = "calendar.miniCalendarListDays"
+    case miniCalendarHighlightedDays = "calendar.miniCalendarHighlightedDays"
+    case miniCalendarShowsWeekNumbers = "calendar.miniCalendarWeekNumbers"
     case calendarCommands = "calendar.commands"
     case extensionsShowInLauncher = "extensions.showInLauncher"
 

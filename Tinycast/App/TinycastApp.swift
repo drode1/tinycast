@@ -52,16 +52,21 @@ struct TinycastApp: App {
     /// Writes through `AppSettings`: dragging the item out must stop the clock and move the picker.
     private var calendarMenuBarInsertion: Binding<Bool> {
         let settings = AppCore.shared.settings
-        let isInserted = settings.calendarMenuBarDisplay != .disabled && !isCalendarMenuBarHiddenWhenEmpty
+        // The mini calendar brings its own item, which takes this one's place.
+        let isReplaced = settings.miniCalendarEnabled && settings.calendarEnabled
+        let isInserted =
+            !isReplaced && settings.calendarMenuBarDisplay != .disabled
+            && !isCalendarMenuBarHiddenWhenEmpty
         return Binding(
             get: { isInserted },
             set: { inserted in
                 if inserted {
-                    guard settings.calendarMenuBarDisplay == .disabled else { return }
+                    guard !isReplaced, settings.calendarMenuBarDisplay == .disabled else { return }
                     settings.calendarMenuBarDisplay = .meetingIcon
                 } else {
                     // SwiftUI echoes our own removal back; only a drag-out means "turn it off".
-                    guard !isCalendarMenuBarHiddenWhenEmpty, settings.calendarMenuBarDisplay != .disabled
+                    guard !isReplaced, !isCalendarMenuBarHiddenWhenEmpty,
+                        settings.calendarMenuBarDisplay != .disabled
                     else { return }
                     settings.calendarMenuBarDisplay = .disabled
                 }

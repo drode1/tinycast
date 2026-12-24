@@ -170,6 +170,12 @@ enum SettingsFileSchema {
         case .menuBarLinkedEventsOnly: return bind(settings, \.menuBarLinkedEventsOnly)
         case .calendarMenuBarHidesWhenEmpty: return bind(settings, \.calendarMenuBarHidesWhenEmpty)
         case .hideCurrentEvent: return bind(settings, \.hideCurrentEvent)
+        case .miniCalendarEnabled: return bind(settings, \.miniCalendarEnabled)
+        case .miniCalendarFirstWeekday: return bind(settings, \.miniCalendarFirstWeekday)
+        case .miniCalendarRows: return bind(settings, \.miniCalendarRows)
+        case .miniCalendarListDays: return bind(settings, \.miniCalendarListDays)
+        case .miniCalendarHighlightedDays: return bind(settings, \.miniCalendarHighlightedDays)
+        case .miniCalendarShowsWeekNumbers: return bind(settings, \.miniCalendarShowsWeekNumbers)
         case .calendarCommands: return launcher.commandsBinding(for: key, owner: .calendar)
         case .extensionsShowInLauncher: return bind(settings, \.extensionsShowInLauncher)
         }

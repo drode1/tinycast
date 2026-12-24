@@ -52,6 +52,9 @@ enum PaletteShortcut: Equatable {
     case settings
     /// ⌘J, Quick AI handing its conversation to the AI Chat window.
     case continueInChat
+    /// ⌘[ and ⌘], for a screen that pages through months.
+    case previousMonth
+    case nextMonth
     /// ⌘., which AppKit binds to `cancelOperation:`, so it arrives as a token instead of a key.
     case pin
     /// ⌘1…⌘0, matched by key code in the panel and handed over as a slot.
@@ -85,6 +88,8 @@ enum PaletteShortcut: Equatable {
         if command, !shift, matches("d") { return .duplicate }
         if command, option, matches(",") { return .settings }
         if command, matches("j") { return .continueInChat }
+        if command, !shift, matches("[") { return .previousMonth }
+        if command, !shift, matches("]") { return .nextMonth }
         return nil
     }
 
@@ -96,7 +101,7 @@ enum PaletteShortcut: Equatable {
             .hideApp, .restart, .edit, .duplicate, .showInFinder:
             true
         case .commandDelete, .delete, .deleteAll, .pin, .favoriteSlot, .continueInChat, .newItem,
-            .settings, .copyCalculation:
+            .settings, .copyCalculation, .previousMonth, .nextMonth:
             false
         }
     }
@@ -105,7 +110,7 @@ enum PaletteShortcut: Equatable {
         switch self {
         case .delete, .deleteAll, .copyFile, .copyName, .copyPath, .copyText, .copyCalculation,
             .quickLook, .openInApp, .showDetails, .toggleFavorite, .hideFromSearch, .minimizeWindow,
-            .newItem, .settings, .edit, .duplicate, .showInFinder:
+            .newItem, .settings, .edit, .duplicate, .showInFinder, .previousMonth, .nextMonth:
             true
         case .commandDelete, .pasteFile, .quit, .forceQuit, .hideApp, .restart, .pin, .favoriteSlot,
             .continueInChat:
