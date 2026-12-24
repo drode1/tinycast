@@ -22,14 +22,21 @@ final class MiniCalendarController: NSObject, NSWindowDelegate {
         model = MiniCalendarModel(store: core.calendarStore, settings: core.settings)
     }
 
-    var isActive: Bool { core.settings.calendarEnabled && core.settings.miniCalendarEnabled }
+    /// The palette's calendar needs only Calendar itself.
+    var isAvailable: Bool { core.settings.calendarEnabled }
+    /// The menu bar item is a switch of its own on top of that.
+    var isActive: Bool { isAvailable && core.settings.miniCalendarEnabled }
 
     var calendarCoordinator: CalendarCoordinator { core.calendarCoordinator }
 
     // MARK: - Feature switch
 
     func apply() {
-        core.appIndex.setCommandsVisible([.miniCalendar], isActive)
+        core.appIndex.setCommandsVisible([.miniCalendar], isAvailable)
+        let isShowing =
+            core.paletteCoordinator.isShowing(.calendarBoard)
+            || core.paletteCoordinator.isShowing(.calendarItemEditor)
+        if !isAvailable, isShowing { core.paletteCoordinator.hidePalette() }
         guard isActive else {
             remove()
             return
@@ -53,7 +60,6 @@ final class MiniCalendarController: NSObject, NSWindowDelegate {
         panel = nil
         if let statusItem { NSStatusBar.system.removeStatusItem(statusItem) }
         statusItem = nil
-        if core.paletteCoordinator.isShowing(.calendarBoard) { core.paletteCoordinator.hidePalette() }
     }
 
     // MARK: - Menu bar item
@@ -134,7 +140,11 @@ final class MiniCalendarController: NSObject, NSWindowDelegate {
     func showPanel(editing: Bool = false) {
         guard isActive else { return }
         let panel = ensurePanel()
-        if !panel.isVisible { model.goToToday() }
+        if !panel.isVisible {
+            // A form left in the palette is not this panel's to show.
+            model.endEditing()
+            model.reopen()
+        }
         if editing { model.beginEditing() }
         place(panel)
         panel.makeKeyAndOrderFront(nil)
@@ -367,18 +377,42 @@ final class MiniCalendarController: NSObject, NSWindowDelegate {
     // MARK: - Palette
 
     func showInPalette() {
-        guard isActive else {
+        guard isAvailable else {
             core.showMessage(String(localized: "Turn Calendar on in Settings first"), tone: .neutral)
             return
         }
         closePanel()
-        model.goToToday()
+        model.reopen()
         core.paletteCoordinator.togglePalette(mode: .calendarBoard)
     }
 
-    /// The form lives in the panel, where the palette's search field cannot take its keys.
     func newItemFromPalette() {
-        core.paletteCoordinator.hidePalette(restoreFocus: false)
-        showPanel(editing: true)
+        closePanel()
+        model.beginEditing()
+        core.paletteCoordinator.showPalette(mode: .calendarItemEditor)
+    }
+
+    func saveFromPalette() {
+        guard let draft = model.draft, draft.isValid, !core.isShowingDialog else { return }
+        save()
+        // A form still open means the write failed, and it says so itself.
+        guard model.draft == nil else { return }
+        leavePaletteForm()
+        core.showMessage(
+            draft.kind == .event
+                ? String(localized: "Event created") : String(localized: "Reminder created"))
+    }
+
+    func cancelPaletteForm() {
+        model.endEditing()
+        leavePaletteForm()
+    }
+
+    private func leavePaletteForm() {
+        guard core.palette.mode == .calendarItemEditor else { return }
+        if !core.palette.pop(preservingSelection: true) {
+            core.paletteCoordinator.hidePalette()
+            core.palette.prepare(mode: .launcher)
+        }
     }
 }

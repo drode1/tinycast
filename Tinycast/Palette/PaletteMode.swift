@@ -16,6 +16,7 @@ enum PaletteMode: String, CaseIterable, Identifiable {
     case schedule
     /// The mini calendar's month and days.
     case calendarBoard
+    case calendarItemEditor
     case eventEditor
     case customCommandEditor
     case customCommands
@@ -34,7 +35,7 @@ enum PaletteMode: String, CaseIterable, Identifiable {
 
     var isNativeEditor: Bool {
         self == .snippetEditor || self == .quicklinkEditor || self == .eventEditor
-            || self == .customCommandEditor
+            || self == .customCommandEditor || self == .calendarItemEditor
     }
 
     var systemImage: String {
@@ -51,6 +52,7 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .rooms: return "door.left.hand.open"
         case .roomWindows: return "macwindow.badge.plus"
         case .schedule, .calendarBoard: return "calendar"
+        case .calendarItemEditor: return "calendar.badge.plus"
         case .eventEditor: return "calendar.badge.plus"
         case .customCommandEditor, .customCommands: return CustomCommand.sfSymbol
         case .meetingDetails: return "calendar"
@@ -78,6 +80,7 @@ enum PaletteMode: String, CaseIterable, Identifiable {
         case .roomWindows: return String(localized: "Search windows, or type an app to add…")
         case .schedule: return String(localized: "Search your schedule…")
         case .calendarBoard: return String(localized: "Search the listed days…")
+        case .calendarItemEditor: return String(localized: "Event editor")
         case .eventEditor: return String(localized: "Event editor")
         case .customCommandEditor: return String(localized: "Command editor")
         case .customCommands: return String(localized: "Search custom commands…")

@@ -100,6 +100,10 @@ struct RootPaletteView: View {
                 openActions: openActions)
         case .calendarBoard:
             return CalendarBoardScreen(controller: core.miniCalendar, vm: vm)
+        case .calendarItemEditor:
+            return CalendarItemEditorScreen(
+                controller: core.miniCalendar, openMenuCorner: menuCorner,
+                openInputMenu: openInputOptions)
         case .eventEditor:
             return EventEditorScreen(
                 coordinator: core.calendarCoordinator, openMenuCorner: menuCorner,
@@ -1648,6 +1652,10 @@ struct RootPaletteView: View {
         }
         if vm.mode == .eventEditor {
             core.calendarCoordinator.cancelEventEditing()
+            return
+        }
+        if vm.mode == .calendarItemEditor {
+            core.miniCalendar.cancelPaletteForm()
             return
         }
         if vm.mode == .quicklinkEditor {

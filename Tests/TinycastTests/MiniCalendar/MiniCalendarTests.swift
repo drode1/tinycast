@@ -92,8 +92,34 @@ struct MiniCalendarTests {
         let items = [0.1, 0.1, 0.2, 0.3, 0.4].enumerated().map { index, red in
             Self.event("e\(index)", start, end, red: red)
         }
-        let dots = BoardAgenda.dots(on: start, from: items, calendar: Self.calendar)
+        let dots = BoardAgenda.dots(across: [start], items: items, calendar: Self.calendar)[start] ?? []
         #expect(dots.map { $0?.red } == [0.1, 0.2, 0.3])
+    }
+
+    @Test func dotsFollowAnItemAcrossItsDaysOnly() {
+        let days = (23...27).map { Self.date(2026, 12, $0) }
+        let trip = Self.event("Trip", Self.date(2026, 12, 24, 22), Self.date(2026, 12, 26))
+        let dots = BoardAgenda.dots(across: days, items: [trip], calendar: Self.calendar)
+        #expect(dots.keys.sorted() == [days[1], days[2]])
+    }
+
+    @Test func aChosenTimeAndDayKeepEachOther() {
+        var draft = BoardDraft(start: Self.date(2026, 12, 24, 9))
+        draft.setTime(18 * 60 + 30, calendar: Self.calendar)
+        draft.setDay(Self.date(2026, 12, 30), calendar: Self.calendar)
+        #expect(draft.start == Self.date(2026, 12, 30, 18, 30))
+        draft.setTime(nil, calendar: Self.calendar)
+        #expect(draft.isAllDay && draft.minuteOfDay(in: Self.calendar) == nil)
+        #expect(!BoardFormField.visible(for: draft).contains(.duration))
+    }
+
+    @Test(arguments: [(2026, 12, 24), (2027, 6, 1), (2025, 1, 1)])
+    func theDayListHoldsTheChosenDay(_ year: Int, _ month: Int, _ day: Int) {
+        let chosen = Self.date(year, month, day)
+        let days = BoardDraft.dayChoices(
+            around: chosen, today: Self.date(2026, 12, 24, 12), calendar: Self.calendar)
+        #expect(days.count == 60)
+        #expect(days.contains(chosen))
     }
 
     @Test func theSelectedDayIsListedEvenWhenEmpty() {

@@ -1,11 +1,14 @@
 # Mini calendar
 
-A month grid with events and reminders, in its own menu bar item and as a palette screen. It is a
-fork feature, off by default, and works only while [Calendar](calendar.md) is on.
+A month grid with events and reminders: the `Mini Calendar` command in the palette, and optionally a
+menu bar item. It is a fork feature and works only while [Calendar](calendar.md) is on.
 
 ## Invariants
 
-- **Off costs nothing.** With the switch off there is no status item and no query.
+- **The menu bar item is optional.** The command needs only Calendar; the switch, off by default,
+  adds the status item and its panel.
+- **One read per window.** Moving inside a month queries nothing, and the dots are built once per
+  read rather than per drawn cell.
 - **It reads its own window.** `CalendarStore.events(in:)` fetches the drawn weeks and the listed
   days, so `MeetingSpan` keeps bounding the card, the schedule and launcher search. Per-calendar
   switches apply to both.
@@ -38,4 +41,5 @@ The panel follows Itsycal:
 
 In the palette the search field keeps the letters: arrows (and the navigation bindings) move by day
 and week, `⌘[` `⌘]` by month, `⇥` picks an item, `⌘N` opens the form. With a query typed, the
-arrows move through the matching items.
+arrows move through the matching items. The form is its own palette screen: `⇥` walks its fields,
+`⌘↵` saves and `Esc` goes back.

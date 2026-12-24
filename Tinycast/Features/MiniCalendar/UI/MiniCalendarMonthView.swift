@@ -2,15 +2,23 @@ import SwiftUI
 
 /// The month's header and grid: event dots, shaded weekdays and a line around the month.
 struct MiniCalendarMonthView: View {
+    static let cellWidth: CGFloat = 26
+    static let cellHeight: CGFloat = 25
+    static let weekNumberWidth: CGFloat = 20
+
     let controller: MiniCalendarController
+    /// A double click on a day; each surface has its own form.
+    let newItem: () -> Void
 
     @Environment(AppSettings.self) private var settings
     @Environment(MeetingClock.self) private var clock
     @Environment(\.metrics) private var metrics
 
     private var model: MiniCalendarModel { controller.model }
-    private var cell: CGSize { CGSize(width: metrics.scaled(30), height: metrics.scaled(32)) }
-    private var weekColumnWidth: CGFloat { metrics.scaled(22) }
+    private var cell: CGSize {
+        CGSize(width: metrics.scaled(Self.cellWidth), height: metrics.scaled(Self.cellHeight))
+    }
+    private var weekColumnWidth: CGFloat { metrics.scaled(Self.weekNumberWidth) }
 
     var body: some View {
         let calendar = model.calendar
@@ -34,7 +42,7 @@ struct MiniCalendarMonthView: View {
     private func header(_ grid: MonthGrid) -> some View {
         HStack(spacing: metrics.spacing.sm) {
             Text(grid.month.formatted(model.calendar.formatStyle.month(.abbreviated).year()))
-                .font(metrics.typography.panelTitle)
+                .font(metrics.typography.rowTitle.weight(.semibold))
             Spacer(minLength: metrics.spacing.md)
             MiniCalendarButton(symbol: "chevron.left", label: "Previous Month") {
                 model.move(months: -1)
@@ -50,7 +58,7 @@ struct MiniCalendarMonthView: View {
         return HStack(spacing: 0) {
             ForEach(0..<MonthGrid.columns, id: \.self) { column in
                 Text(symbols[(calendar.firstWeekday - 1 + column) % symbols.count])
-                    .font(metrics.typography.sectionHeader)
+                    .font(metrics.typography.keyCap.weight(.medium))
                     .foregroundStyle(Theme.Colors.textSecondary)
                     .frame(width: cell.width)
             }
@@ -69,7 +77,7 @@ struct MiniCalendarMonthView: View {
     }
 
     private func cells(_ grid: MonthGrid, calendar: Calendar) -> some View {
-        let items = model.items
+        let dots = model.dots
         let now = clock.now
         return ZStack(alignment: .topLeading) {
             HStack(spacing: 0) {
@@ -93,7 +101,7 @@ struct MiniCalendarMonthView: View {
                                 day, inMonth: grid.monthIndices.contains(index),
                                 isToday: calendar.isDate(day, inSameDayAs: now),
                                 isSelected: calendar.isDate(day, inSameDayAs: model.selected),
-                                dots: BoardAgenda.dots(on: day, from: items, calendar: calendar),
+                                dots: dots[day] ?? [],
                                 number: calendar.component(.day, from: day))
                         }
                     }
@@ -113,16 +121,16 @@ struct MiniCalendarMonthView: View {
         let shape = RoundedRectangle(cornerRadius: metrics.radius.keyCap, style: .continuous)
         return VStack(spacing: metrics.spacing.xxs) {
             Text(verbatim: "\(number)")
-                .font(metrics.typography.rowTitle)
+                .font(metrics.typography.rowTrailing)
                 .monospacedDigit()
             HStack(spacing: metrics.spacing.xxs) {
                 ForEach(Array(dots.enumerated()), id: \.offset) { _, color in
                     Circle()
                         .fill(color?.color ?? Theme.Colors.textSecondary)
-                        .frame(width: metrics.scaled(4), height: metrics.scaled(4))
+                        .frame(width: metrics.scaled(3), height: metrics.scaled(3))
                 }
             }
-            .frame(height: metrics.scaled(4))
+            .frame(height: metrics.scaled(3))
         }
         .opacity(inMonth ? 1 : 0.4)
         .frame(width: cell.width, height: cell.height)
@@ -133,11 +141,11 @@ struct MiniCalendarMonthView: View {
         .contentShape(Rectangle())
         .onTapGesture(count: 2) {
             model.select(day)
-            controller.perform(.newItem)
+            newItem()
         }
         .onTapGesture { model.select(day) }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+        .accessibilityLabel(Text(day, style: .date))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 }
@@ -168,8 +176,8 @@ struct MiniCalendarButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(metrics.typography.menuIcon)
-                .frame(width: metrics.scaled(22), height: metrics.scaled(22))
+                .font(metrics.typography.rowTrailing)
+                .frame(width: metrics.scaled(20), height: metrics.scaled(20))
                 .background(
                     RoundedRectangle(cornerRadius: metrics.radius.keyCap, style: .continuous)
                         .fill(hovered ? Theme.Colors.controlHover : Color.clear))

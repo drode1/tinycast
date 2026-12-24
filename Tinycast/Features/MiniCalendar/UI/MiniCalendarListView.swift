@@ -20,7 +20,7 @@ struct MiniCalendarListView: View {
                 header(day.date, calendar: calendar)
                 if day.items.isEmpty {
                     Text("Nothing scheduled")
-                        .font(metrics.typography.rowTrailing)
+                        .font(metrics.typography.keyCap)
                         .foregroundStyle(Theme.Colors.textSecondary)
                         .padding(.horizontal, metrics.spacing.sm)
                 }
@@ -43,10 +43,10 @@ struct MiniCalendarListView: View {
                     Text(date.formatted(calendar.formatStyle.weekday(.wide)))
                 }
             }
-            .font(metrics.typography.rowTitle.weight(.semibold))
+            .font(metrics.typography.rowTrailing.weight(.semibold))
             Spacer()
             Text(date.formatted(calendar.formatStyle.month(.abbreviated).day()))
-                .font(metrics.typography.rowTrailing)
+                .font(metrics.typography.keyCap)
                 .foregroundStyle(Theme.Colors.textSecondary)
         }
         .padding(.horizontal, metrics.spacing.sm)
@@ -59,10 +59,10 @@ struct MiniCalendarListView: View {
             marker(item)
             VStack(alignment: .leading, spacing: 0) {
                 Text(item.title)
-                    .font(metrics.typography.rowTitle)
+                    .font(metrics.typography.rowTrailing)
                     .lineLimit(2)
                 Text(time(of: item))
-                    .font(metrics.typography.rowTrailing)
+                    .font(metrics.typography.keyCap)
                     .foregroundStyle(Theme.Colors.textSecondary)
             }
             Spacer(minLength: metrics.spacing.xs)
@@ -74,7 +74,7 @@ struct MiniCalendarListView: View {
         }
         .opacity(item.isPast(now: clock.now) ? 0.5 : 1)
         .padding(.horizontal, metrics.spacing.sm)
-        .padding(.vertical, metrics.spacing.xs)
+        .padding(.vertical, metrics.spacing.xxs)
         .background(
             RoundedRectangle(cornerRadius: metrics.radius.row, style: .continuous)
                 .fill(selected ? Theme.Colors.selection : Color.clear)

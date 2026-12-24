@@ -420,6 +420,10 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
                 core.calendarCoordinator.cancelEventEditing()
                 return true
             }
+            if core.palette.mode == .calendarItemEditor, !core.palette.isComposing {
+                core.miniCalendar.cancelPaletteForm()
+                return true
+            }
             if core.palette.mode == .quicklinkEditor, !core.palette.isComposing {
                 core.quicklinkCoordinator.cancelQuicklinkEditing()
                 return true
@@ -445,6 +449,8 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
                     core.snippetCoordinator.requestSnippetSave()
                 case .eventEditor:
                     core.calendarCoordinator.saveEvent()
+                case .calendarItemEditor:
+                    core.miniCalendar.saveFromPalette()
                 case .customCommandEditor:
                     core.customCommandCoordinator.saveCustomCommand()
                 default: break

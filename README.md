@@ -41,9 +41,9 @@ upstream 0.22.0 release; see the [upstream docs](https://tinycast.dev/docs/) for
   [#2144](https://github.com/abue-ammar/tinycast/pull/2144)). This fork keeps the JavaScriptCore
   runtime, so extensions from the Raycast Store and the `raycast/extensions` repository keep
   installing and running.
-- **Mini calendar.** Settings → Calendar → **Mini Calendar**: a month grid with event dots in its
-  own menu bar item, the day's events and reminders under it, and a form for new ones. The
-  **Mini Calendar** command shows the same month in the palette and takes a global shortcut.
+- **Mini calendar.** The **Mini Calendar** command: a month grid with event dots, the day's events
+  and reminders beside it, and a form for new ones, all inside the palette. It takes a global
+  shortcut; Settings → Calendar → **Mini Calendar** adds an optional menu bar item.
   Details: [docs/features/mini-calendar.md](docs/features/mini-calendar.md).
 - **Install with Homebrew** from the fork's own tap, built by the **Fork release** workflow.
 

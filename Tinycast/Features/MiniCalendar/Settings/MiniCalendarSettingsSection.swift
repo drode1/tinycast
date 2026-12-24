@@ -8,42 +8,39 @@ struct MiniCalendarSettingsSection: View {
         Section {
             Toggle(isOn: $settings.miniCalendarEnabled) {
                 SettingsRowTitle(.calendarMiniCalendar, "Mini calendar in the menu bar")
-                Text("Reads every event in the months you view. Nothing leaves this Mac.")
+                Text("Optional. The Mini Calendar command works without it, and nothing leaves this Mac.")
             }
-            Group {
-                Picker(selection: $settings.miniCalendarFirstWeekday) {
-                    ForEach([1, 2, 7], id: \.self) { weekday in
-                        Text(verbatim: Calendar.current.standaloneWeekdaySymbols[weekday - 1]).tag(weekday)
-                    }
-                } label: {
-                    SettingsRowTitle(.calendarMiniCalendar, "First day of week")
+            Picker(selection: $settings.miniCalendarFirstWeekday) {
+                ForEach([1, 2, 7], id: \.self) { weekday in
+                    Text(verbatim: Calendar.current.standaloneWeekdaySymbols[weekday - 1]).tag(weekday)
                 }
-                Picker(selection: $settings.miniCalendarRows) {
-                    ForEach(Array(MonthGrid.rowRange), id: \.self) { rows in
-                        Text(verbatim: "\(rows)").tag(rows)
-                    }
-                } label: {
-                    SettingsRowTitle(.calendarMiniCalendar, "Weeks shown")
-                }
-                Picker(selection: $settings.miniCalendarListDays) {
-                    Text("1 day").tag(1)
-                    Text("2 days").tag(2)
-                    Text("3 days").tag(3)
-                    Text("7 days").tag(7)
-                } label: {
-                    SettingsRowTitle(.calendarMiniCalendar, "Event list shows")
-                }
-                Toggle(isOn: $settings.miniCalendarShowsWeekNumbers) {
-                    SettingsRowTitle(.calendarMiniCalendar, "Show week numbers")
-                }
-                .toggleStyle(.checkbox)
-                LabeledContent {
-                    WeekdayPicker(mask: $settings.miniCalendarHighlightedDays)
-                } label: {
-                    SettingsRowTitle(.calendarMiniCalendar, "Shaded days")
-                }
+            } label: {
+                SettingsRowTitle(.calendarMiniCalendar, "First day of week")
             }
-            .settingsEnabled(settings.miniCalendarEnabled)
+            Picker(selection: $settings.miniCalendarRows) {
+                ForEach(Array(MonthGrid.rowRange), id: \.self) { rows in
+                    Text(verbatim: "\(rows)").tag(rows)
+                }
+            } label: {
+                SettingsRowTitle(.calendarMiniCalendar, "Weeks shown")
+            }
+            Picker(selection: $settings.miniCalendarListDays) {
+                Text("1 day").tag(1)
+                Text("2 days").tag(2)
+                Text("3 days").tag(3)
+                Text("7 days").tag(7)
+            } label: {
+                SettingsRowTitle(.calendarMiniCalendar, "Event list shows")
+            }
+            Toggle(isOn: $settings.miniCalendarShowsWeekNumbers) {
+                SettingsRowTitle(.calendarMiniCalendar, "Show week numbers")
+            }
+            .toggleStyle(.checkbox)
+            LabeledContent {
+                WeekdayPicker(mask: $settings.miniCalendarHighlightedDays)
+            } label: {
+                SettingsRowTitle(.calendarMiniCalendar, "Shaded days")
+            }
         } header: {
             SettingsSectionHeader(.calendarMiniCalendar)
         }

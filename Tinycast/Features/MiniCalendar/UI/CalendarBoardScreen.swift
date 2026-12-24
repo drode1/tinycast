@@ -134,13 +134,13 @@ private struct CalendarBoardView: View {
     @Environment(\.metrics) private var metrics
 
     var body: some View {
-        HStack(alignment: .top, spacing: metrics.spacing.xxl) {
-            MiniCalendarMonthView(controller: controller)
+        HStack(alignment: .top, spacing: metrics.spacing.xl) {
+            MiniCalendarMonthView(controller: controller) { controller.newItemFromPalette() }
             ScrollView {
                 MiniCalendarListView(controller: controller, highlightedID: highlightedID ?? "")
             }
         }
-        .padding(.horizontal, metrics.spacing.xxl)
+        .padding(.horizontal, metrics.spacing.xl)
         .padding(.vertical, metrics.spacing.md)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .modifier(MiniCalendarRefresh(controller: controller))

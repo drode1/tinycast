@@ -9,18 +9,20 @@ struct MiniCalendarPanelView: View {
     @State private var listHeight: CGFloat = 0
 
     private var model: MiniCalendarModel { controller.model }
-    private var listLimit: CGFloat { metrics.scaled(240) }
-    private var formWidth: CGFloat { metrics.scaled(230) }
+    private var listLimit: CGFloat { metrics.scaled(190) }
+    private var formWidth: CGFloat { metrics.scaled(210) }
 
     /// The grid's width, so a long title wraps rather than widening the panel.
     private var monthWidth: CGFloat {
-        let weekNumbers = settings.miniCalendarShowsWeekNumbers ? metrics.scaled(22) : 0
-        return metrics.scaled(30) * CGFloat(MonthGrid.columns) + weekNumbers
+        let weekNumbers =
+            settings.miniCalendarShowsWeekNumbers
+            ? metrics.scaled(MiniCalendarMonthView.weekNumberWidth) : 0
+        return metrics.scaled(MiniCalendarMonthView.cellWidth) * CGFloat(MonthGrid.columns) + weekNumbers
     }
 
     var body: some View {
         content
-            .padding(metrics.spacing.xl)
+            .padding(metrics.spacing.lg)
             .background(Theme.Colors.panelScrim)
             .glassEffect(.regular, in: shape)
             .clipShape(shape)
@@ -49,7 +51,7 @@ struct MiniCalendarPanelView: View {
             .frame(width: formWidth)
         } else {
             VStack(spacing: metrics.spacing.md) {
-                MiniCalendarMonthView(controller: controller)
+                MiniCalendarMonthView(controller: controller) { controller.perform(.newItem) }
                 toolbar
                 Divider()
                 // A scroll view has no height of its own, so it follows its content to a cap.

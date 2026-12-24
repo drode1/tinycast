@@ -89,6 +89,10 @@ enum BoardAgenda {
     static func occurs(_ item: BoardItem, on day: Date, calendar: Calendar) -> Bool {
         let start = calendar.startOfDay(for: day)
         guard let end = calendar.date(byAdding: .day, value: 1, to: start) else { return false }
+        return occurs(item, from: start, to: end)
+    }
+
+    private static func occurs(_ item: BoardItem, from start: Date, to end: Date) -> Bool {
         // A zero-length item belongs to the day it starts on, which the overlap test would miss.
         guard item.end > item.start else { return item.start >= start && item.start < end }
         return item.start < end && item.end > start
@@ -98,23 +102,35 @@ enum BoardAgenda {
     static func items(on day: Date, from items: [BoardItem], calendar: Calendar) -> [BoardItem] {
         items
             .filter { occurs($0, on: day, calendar: calendar) }
-            .sorted { lhs, rhs in
-                if lhs.isAllDay != rhs.isAllDay { return lhs.isAllDay }
-                if lhs.start != rhs.start { return lhs.start < rhs.start }
-                return lhs.title.localizedStandardCompare(rhs.title) == .orderedAscending
-            }
+            .sorted { precedes($0, $1) }
     }
 
-    /// The colours of a day's dots, one per calendar colour.
+    private static func precedes(_ lhs: BoardItem, _ rhs: BoardItem) -> Bool {
+        if lhs.isAllDay != rhs.isAllDay { return lhs.isAllDay }
+        if lhs.start != rhs.start { return lhs.start < rhs.start }
+        return lhs.title.localizedStandardCompare(rhs.title) == .orderedAscending
+    }
+
+    /// The dot colours of every drawn day, one per calendar colour; `days` are in order.
     static func dots(
-        on day: Date, from items: [BoardItem], calendar: Calendar
-    ) -> [MeetingEvent.CalendarColor?] {
-        var seen: [MeetingEvent.CalendarColor?] = []
-        for item in Self.items(on: day, from: items, calendar: calendar) where !seen.contains(item.color) {
-            seen.append(item.color)
-            if seen.count == dotLimit { break }
+        across days: [Date], items: [BoardItem], calendar: Calendar
+    ) -> [Date: [MeetingEvent.CalendarColor?]] {
+        guard let last = days.last, let end = calendar.date(byAdding: .day, value: 1, to: last)
+        else { return [:] }
+        let ends = days.dropFirst() + [calendar.startOfDay(for: end)]
+        var dots: [Date: [MeetingEvent.CalendarColor?]] = [:]
+        // Sorted once, so each day meets its items in the order the list shows them.
+        for item in items.sorted(by: { precedes($0, $1) }) {
+            for (day, next) in zip(days, ends) {
+                if day > item.start, day >= item.end { break }
+                guard occurs(item, from: day, to: next) else { continue }
+                var colors = dots[day, default: []]
+                guard colors.count < dotLimit, !colors.contains(item.color) else { continue }
+                colors.append(item.color)
+                dots[day] = colors
+            }
         }
-        return seen
+        return dots
     }
 
     /// The selected day is always listed; a later one only when it has something.
