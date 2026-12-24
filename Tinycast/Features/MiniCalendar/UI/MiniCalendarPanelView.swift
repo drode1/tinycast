@@ -4,11 +4,19 @@ import SwiftUI
 struct MiniCalendarPanelView: View {
     let controller: MiniCalendarController
 
+    @Environment(AppSettings.self) private var settings
     @Environment(\.metrics) private var metrics
+    @State private var listHeight: CGFloat = 0
 
     private var model: MiniCalendarModel { controller.model }
     private var listLimit: CGFloat { metrics.scaled(240) }
     private var formWidth: CGFloat { metrics.scaled(230) }
+
+    /// The grid's width, so a long title wraps rather than widening the panel.
+    private var monthWidth: CGFloat {
+        let weekNumbers = settings.miniCalendarShowsWeekNumbers ? metrics.scaled(22) : 0
+        return metrics.scaled(30) * CGFloat(MonthGrid.columns) + weekNumbers
+    }
 
     var body: some View {
         content
@@ -44,12 +52,18 @@ struct MiniCalendarPanelView: View {
                 MiniCalendarMonthView(controller: controller)
                 toolbar
                 Divider()
+                // A scroll view has no height of its own, so it follows its content to a cap.
                 ScrollView {
                     MiniCalendarListView(controller: controller)
+                        .onGeometryChange(for: CGFloat.self) {
+                            $0.size.height
+                        } action: {
+                            listHeight = $0
+                        }
                 }
-                .frame(maxHeight: listLimit)
+                .frame(height: min(listHeight, listLimit))
             }
-            .fixedSize(horizontal: true, vertical: false)
+            .frame(width: monthWidth)
         }
     }
 

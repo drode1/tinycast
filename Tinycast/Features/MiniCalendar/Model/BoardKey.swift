@@ -48,17 +48,21 @@ enum BoardKey {
         }
     }
 
+    private static func paged(_ shift: Bool, days: Int, months: Int) -> BoardCommand {
+        if shift { .days(days) } else { .months(months) }
+    }
+
     /// Bare arrows page the month and year; with Shift they move the selected day.
     private static func resolve(_ special: Special, shift: Bool) -> BoardCommand {
         switch special {
-        case .left: shift ? .days(-1) : .months(-1)
-        case .right: shift ? .days(1) : .months(1)
-        case .up: shift ? .days(-7) : .months(-12)
-        case .down: shift ? .days(7) : .months(12)
+        case .left: paged(shift, days: -1, months: -1)
+        case .right: paged(shift, days: 1, months: 1)
+        case .up: paged(shift, days: -7, months: -12)
+        case .down: paged(shift, days: 7, months: 12)
         case .returnKey: .activate
         case .delete: .delete
         case .escape: .close
-        case .tab: shift ? .selectPrevious : .selectNext
+        case .tab: if shift { .selectPrevious } else { .selectNext }
         case .space: .today
         }
     }

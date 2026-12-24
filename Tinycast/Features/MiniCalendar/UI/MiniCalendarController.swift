@@ -151,9 +151,9 @@ final class MiniCalendarController: NSObject, NSWindowDelegate {
         if let panel { return panel }
         let hosting = NSHostingView(
             rootView: MiniCalendarPanelView(controller: self).paletteEnvironment(core))
-        // The view reports its own size, and `resize` keeps the top edge under the menu bar.
-        hosting.sizingOptions = []
         hosting.setFrameSize(hosting.fittingSize)
+        // From here the view reports its own size, and `resize` keeps it under the menu bar.
+        hosting.sizingOptions = []
         let panel = MiniCalendarPanel(content: hosting)
         panel.delegate = self
         panel.onKey = { [weak self] event in self?.handle(event) ?? false }
@@ -176,10 +176,9 @@ final class MiniCalendarController: NSObject, NSWindowDelegate {
 
     func resize(to size: CGSize) {
         guard let panel, size.width > 0, size.height > 0, panel.frame.size != size else { return }
-        var frame = panel.frame
-        frame.origin.y = frame.maxY - size.height
-        frame.size = size
-        panel.setFrame(frame, display: true)
+        panel.setContentSize(size)
+        place(panel)
+        panel.invalidateShadow()
     }
 
     func windowDidResignKey(_ notification: Notification) {
