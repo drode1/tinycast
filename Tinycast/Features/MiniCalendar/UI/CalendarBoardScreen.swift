@@ -121,7 +121,11 @@ struct CalendarBoardScreen: PaletteScreen {
 
     func body(selection: Int, scroll: ScrollIntent) -> AnyView {
         AnyView(
-            CalendarBoardView(controller: controller, highlightedID: item(at: selection)?.id)
+            CalendarBoardView(
+                controller: controller, highlightedID: item(at: selection)?.id,
+                select: { item in
+                    if let index = rows.firstIndex(where: { $0.id == item.id }) { vm.selection = index }
+                })
                 .environment(controller.calendarCoordinator))
     }
 }
@@ -130,6 +134,7 @@ struct CalendarBoardScreen: PaletteScreen {
 private struct CalendarBoardView: View {
     let controller: MiniCalendarController
     let highlightedID: String?
+    let select: (BoardItem) -> Void
 
     @Environment(\.metrics) private var metrics
 
@@ -137,7 +142,8 @@ private struct CalendarBoardView: View {
         HStack(alignment: .top, spacing: metrics.spacing.xl) {
             MiniCalendarMonthView(controller: controller) { controller.newItemFromPalette() }
             ScrollView {
-                MiniCalendarListView(controller: controller, highlightedID: highlightedID ?? "")
+                MiniCalendarListView(
+                    controller: controller, highlightedID: highlightedID ?? "", onSelect: select)
             }
         }
         .padding(.horizontal, metrics.spacing.xl)

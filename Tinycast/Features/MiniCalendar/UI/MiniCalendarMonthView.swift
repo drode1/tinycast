@@ -139,14 +139,17 @@ struct MiniCalendarMonthView: View {
             if isToday { shape.strokeBorder(Theme.Colors.brand, lineWidth: 2).padding(1) }
         }
         .contentShape(Rectangle())
-        .onTapGesture(count: 2) {
-            model.select(day)
-            newItem()
-        }
-        .onTapGesture { model.select(day) }
+        // A double-tap gesture would hold each single click back until it ruled itself out.
+        .onRowClick(
+            select: {
+                // The first click may turn the month, so a second one keeps what it selected.
+                if (NSApp.currentEvent?.clickCount ?? 1) < 2 { model.select(day) }
+            },
+            activate: newItem)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(day, style: .date))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction { model.select(day) }
     }
 }
 

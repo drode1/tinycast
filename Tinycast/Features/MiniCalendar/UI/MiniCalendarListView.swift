@@ -5,6 +5,8 @@ struct MiniCalendarListView: View {
     let controller: MiniCalendarController
     /// The palette drives the highlight itself; nil reads the model's.
     var highlightedID: String?
+    /// Set where the highlight lives outside the model, as in the palette.
+    var onSelect: ((BoardItem) -> Void)?
 
     @Environment(AppSettings.self) private var settings
     @Environment(CalendarCoordinator.self) private var coordinator: CalendarCoordinator?
@@ -30,6 +32,11 @@ struct MiniCalendarListView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func select(_ item: BoardItem) {
+        model.selectedItemID = item.id
+        onSelect?(item)
     }
 
     private func header(_ date: Date, calendar: Calendar) -> some View {
@@ -80,8 +87,8 @@ struct MiniCalendarListView: View {
                 .fill(selected ? Theme.Colors.selection : Color.clear)
         )
         .contentShape(Rectangle())
-        .onTapGesture(count: 2) { controller.activate(item) }
-        .onTapGesture { model.selectedItemID = item.id }
+        .onTapGesture { select(item) }
+        .simultaneousGesture(TapGesture(count: 2).onEnded { controller.activate(item) })
         .contextMenu { menu(for: item) }
     }
 
