@@ -848,6 +848,11 @@ downloads and some store zips lose their executable mode, so installation preser
 both generated wrappers and extensions that call a helper directly with `execFile`. `spawn` covers
 the rest of a Swift wrapper. Color Picker is the reference case.
 
+Leaving a `view` command terminates the helpers from its `assets/` that are still running. Tinycast is
+their parent process, so a helper that waits for its parent to quit would otherwise outlive the screen:
+Clean Keyboard kept its lock and answered the next run with "already running". Detached children,
+system tools and `no-view` commands are left alone.
+
 **Command modes**: `view` renders into the palette; `no-view` runs headless with the palette closed.
 Both receive `props.arguments` and `props.launchType`. A `no-view` command declaring `interval`
 (`"1m"`, `"12h"`, `"1d"`) also refreshes in the background; see [Background refresh](#background-refresh).

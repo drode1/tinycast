@@ -59,6 +59,7 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/TestData" \
             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
             -only-testing:TinycastTests/MiniCalendarTests \
+            -only-testing:TinycastTests/ExtensionHelperTests \
             -only-testing:TinycastTests/NavigationChordTests \
             -only-testing:TinycastTests/PaletteShortcutTests \
             -only-testing:TinycastTests/PaletteEscapeTests \

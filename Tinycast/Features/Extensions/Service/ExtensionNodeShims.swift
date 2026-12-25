@@ -7,6 +7,7 @@ import Foundation
 final class ExtensionNodeShims: @unchecked Sendable {
     private let fileManager = FileManager.default
     private var fileHandles: [Int32: FileHandle] = [:]
+    private var children: [Process] = []
 
     /// A lock flag like `O_EXLOCK` would block the JS queue with no way back.
     private static let openableFlags =
@@ -18,6 +19,18 @@ final class ExtensionNodeShims: @unchecked Sendable {
     func closeFiles() {
         for handle in fileHandles.values { try? handle.close() }
         fileHandles.removeAll()
+    }
+
+    /// A helper shipped with a command works for its screen: left running, it keeps what it holds, such
+    /// as a keyboard lock that refuses the next one. System tools the command started are left alone.
+    func terminateChildren(inside directory: URL) {
+        let root = directory.resolvingSymlinksInPath().path + "/"
+        for child in children where child.isRunning {
+            guard child.executableURL?.resolvingSymlinksInPath().path.hasPrefix(root) == true else {
+                continue
+            }
+            child.terminate()
+        }
     }
 
     /// Returns the JSON envelope `{ok, value}` / `{ok:false, error, code}` the JS side unwraps.
@@ -517,6 +530,8 @@ final class ExtensionNodeShims: @unchecked Sendable {
             let child = try launch(spec)
             // A detached child outlives its caller, so nothing ever waits on it.
             if spec["detached"] as? Bool != true {
+                children.removeAll { !$0.isRunning }
+                children.append(child.task)
                 ExtensionAsyncProcess.enqueue(child, timeout: timeout)
             }
             return Int(child.task.processIdentifier)

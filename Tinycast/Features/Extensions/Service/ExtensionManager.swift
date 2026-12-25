@@ -51,6 +51,8 @@ final class ExtensionManager: ExtensionRuntimeDelegate, ExtensionHostContext {
     @ObservationIgnored var onDidUninstall: (([String]) -> Void)?
 
     @ObservationIgnored private var sessionID: String?
+    /// The running view command's `assets`, whose helpers end with it; a no-view one may leave its own.
+    @ObservationIgnored private var viewAssets: URL?
     @ObservationIgnored private var backgroundSessionID: String?
     @ObservationIgnored private var backgroundRef: ExtensionCommandRef?
     @ObservationIgnored private var backgroundContinuation: CheckedContinuation<Bool, Never>?
@@ -442,6 +444,7 @@ final class ExtensionManager: ExtensionRuntimeDelegate, ExtensionHostContext {
 
         let session = UUID().uuidString
         sessionID = session
+        viewAssets = command.mode == .view ? URL(fileURLWithPath: owner.assetsPath) : nil
         let context = makeLaunchContext(
             owner: owner, command: command, arguments: arguments, supportPath: supportPath,
             fallbackText: fallbackText,
@@ -482,6 +485,10 @@ final class ExtensionManager: ExtensionRuntimeDelegate, ExtensionHostContext {
             return
         }
         self.sessionID = nil
+        if let viewAssets {
+            self.viewAssets = nil
+            await runtime.terminateChildren(inside: viewAssets)
+        }
         await runtime.stop(session: sessionID)
         // Discard the context outright, so nothing left behind reaches the next run.
         runtime.shutdown()

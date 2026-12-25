@@ -155,6 +155,15 @@ final class ExtensionRuntime: @unchecked Sendable {
         queue.async { self.nodeShims.closeFiles() }
     }
 
+    func terminateChildren(inside directory: URL) async {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                self.nodeShims.terminateChildren(inside: directory)
+                continuation.resume()
+            }
+        }
+    }
+
     private func onQueue(_ body: @escaping @Sendable (JSContext) -> Void) async {
         await withCheckedContinuation { continuation in
             queue.async {

@@ -1219,6 +1219,7 @@
 		9F79DB7E480ACBEB2E577D33 /* MiniCalendarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41BDAC02E20716A992D5768D /* MiniCalendarPanel.swift */; };
 		1B58DA13F0D178CBC1E3C983 /* MiniCalendarPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C29EB17A9D00612F063C475 /* MiniCalendarPanelView.swift */; };
 		E791AB37E2B00D6020727A4C /* MiniCalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60BF51EECAC82028B757D84D /* MiniCalendarTests.swift */; };
+		A1C4E7F09B2D4C6E8F1A3B5D /* ExtensionHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D5F8A1AC3E5D7F9A2B4C6E /* ExtensionHelperTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2473,6 +2474,7 @@
 		41BDAC02E20716A992D5768D /* MiniCalendarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarPanel.swift; sourceTree = "<group>"; };
 		4C29EB17A9D00612F063C475 /* MiniCalendarPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarPanelView.swift; sourceTree = "<group>"; };
 		60BF51EECAC82028B757D84D /* MiniCalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniCalendarTests.swift; sourceTree = "<group>"; };
+		B2D5F8A1AC3E5D7F9A2B4C6E /* ExtensionHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionHelperTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -4416,6 +4418,7 @@
 				A5AD2022BCA475D364F749A2 /* WindowManagement */,
 				5069EB6A65E429E07AC9B656 /* WindowSwitcher */,
 				E6373F8D244C980546046F95 /* Fixtures */,
+				C3E6A9B2BD4F6E8AAB3C5D7F /* Extensions */,
 				8D4DF8A87F3B02C8BAC3D4F2 /* MiniCalendar */,
 			);
 			path = TinycastTests;
@@ -5340,6 +5343,14 @@
 				60BF51EECAC82028B757D84D /* MiniCalendarTests.swift */,
 			);
 			path = MiniCalendar;
+			sourceTree = "<group>";
+		};
+		C3E6A9B2BD4F6E8AAB3C5D7F /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				B2D5F8A1AC3E5D7F9A2B4C6E /* ExtensionHelperTests.swift */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -6743,6 +6754,7 @@
 				2334083EE02B8BE48D4A2EAC /* WindowRoomTests.swift in Sources */,
 				0C9D1638A6DDC0BA0F4DA203 /* WindowSwitchTests.swift in Sources */,
 				E791AB37E2B00D6020727A4C /* MiniCalendarTests.swift in Sources */,
+				A1C4E7F09B2D4C6E8F1A3B5D /* ExtensionHelperTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
