@@ -100,8 +100,11 @@ enum BoardAgenda {
 
     /// All-day items first, then by start.
     static func items(on day: Date, from items: [BoardItem], calendar: Calendar) -> [BoardItem] {
-        items
-            .filter { occurs($0, on: day, calendar: calendar) }
+        // The day's bounds are worked out once, not once for every item.
+        let start = calendar.startOfDay(for: day)
+        guard let end = calendar.date(byAdding: .day, value: 1, to: start) else { return [] }
+        return items
+            .filter { occurs($0, from: start, to: end) }
             .sorted { precedes($0, $1) }
     }
 

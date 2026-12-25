@@ -28,6 +28,8 @@ final class MiniCalendarModel {
     @ObservationIgnored private var generation = 0
     /// The window already read, so moving inside a month queries nothing.
     @ObservationIgnored private var loaded: DateInterval?
+    /// A grid depends only on its month, so moving inside one reuses it.
+    @ObservationIgnored private var gridCache: (calendar: Calendar, rows: Int, grid: MonthGrid)?
 
     init(store: CalendarStore, settings: AppSettings) {
         self.store = store
@@ -41,7 +43,16 @@ final class MiniCalendarModel {
     }
 
     var grid: MonthGrid {
-        MonthGrid(containing: selected, rows: settings.miniCalendarRows, calendar: calendar)
+        // Read before the cache answers, so a view still observes all three.
+        let (day, rows, calendar) = (selected, settings.miniCalendarRows, calendar)
+        if let cache = gridCache, cache.rows == rows, cache.calendar == calendar,
+            calendar.isDate(day, equalTo: cache.grid.month, toGranularity: .month)
+        {
+            return cache.grid
+        }
+        let grid = MonthGrid(containing: day, rows: rows, calendar: calendar)
+        gridCache = (calendar, rows, grid)
+        return grid
     }
 
     var selectedItem: BoardItem? { listed.first { $0.id == selectedItemID } }
